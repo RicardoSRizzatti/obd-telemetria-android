@@ -46,11 +46,11 @@ todas as histórias
 
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase
 
-- [ ] T007 [P] Write tests for model utilities (`Vin.isValid`, `Vin.mask`, `ObdProtocol.fromDpn`, `PidKey`) in `core/model/src/test/kotlin/<pkg>/core/model/`
-- [ ] T008 Implement model types of data-model.md (`TransportKind`, `LinkError`, `LinkState`, `SessionState`, `ElmStatus`, `ObdProtocol`, `AdapterInfo`, `ConnectionProfile`, `PidKey`, `PidClass`, `TestId`, `TestStatus`, `TestResult`, `Strategy`, `ThroughputRow`, `Vin`) in `core/model/src/main/kotlin/<pkg>/core/model/` — cita data-model.md `Vin.isValid`, `Vin.mask`, `ObdProtocol.fromDpn`, `ThroughputRow.status`, `ThroughputRow.approved`, `ConnectionProfile.protocol`
-- [ ] T009 Define `ObdTransport`, `TransportException` and GATT model types (data-model.md `GattService`, `GattCharacteristic`, `BlePair`) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
-- [ ] T010 [P] Write tests then implement the raw log JSONL codec (data-model.md `RawLogEntry`; contracts/file-formats.md) in `core/transport/src/main/kotlin/<pkg>/core/transport/RawLogJsonl.kt`
-- [ ] T011 Implement programmable `FakeTransport` (respostas por comando, latência, fragmentação aleatória, lixo, perda, desconexão após N comandos — §6.5.5) and datasheet golden files in `core/testing/src/main/kotlin/<pkg>/core/testing/` and `core/testing/src/main/resources/fixtures/elm/` (T-003)
+- [X] T007 [P] Write tests for model utilities (`Vin.isValid`, `Vin.mask`, `ObdProtocol.fromDpn`, `PidKey`) in `core/model/src/test/kotlin/<pkg>/core/model/`
+- [X] T008 Implement model types of data-model.md (`TransportKind`, `LinkError`, `LinkState`, `SessionState`, `ElmStatus`, `ObdProtocol`, `AdapterInfo`, `ConnectionProfile`, `PidKey`, `PidClass`, `TestId`, `TestStatus`, `TestResult`, `Strategy`, `ThroughputRow`, `Vin`) in `core/model/src/main/kotlin/<pkg>/core/model/` — cita data-model.md `Vin.isValid`, `Vin.mask`, `ObdProtocol.fromDpn`, `ThroughputRow.status`, `ThroughputRow.approved`, `ConnectionProfile.protocol`
+- [X] T009 Define `ObdTransport`, `TransportException` and GATT model types (data-model.md `GattService`, `GattCharacteristic`, `BlePair`) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
+- [X] T010 [P] Write tests then implement the raw log JSONL codec (data-model.md `RawLogEntry`; contracts/file-formats.md) in `core/transport/src/main/kotlin/<pkg>/core/transport/RawLogJsonl.kt`
+- [X] T011 Implement programmable `FakeTransport` (respostas por comando, latência, fragmentação aleatória, lixo, perda, desconexão após N comandos — §6.5.5) and datasheet golden files in `core/testing/src/main/kotlin/<pkg>/core/testing/` and `core/testing/src/main/resources/fixtures/elm/` (T-003)
 - [ ] T012 Write fragmentation tests (qualquer corte, byte a byte) then implement `ElmFramer` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/ElmFramer.kt` (T-010)
 - [ ] T013 Write tests then implement `ResponseNormalizer` and `ElmStatusDetector` (Apêndice B; research.md R5, R7) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-011)
 - [ ] T014 Write the allow/deny table test (§6.8, cada item) then implement `ReadOnlyCommandGuard` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/guard/` (T-012)

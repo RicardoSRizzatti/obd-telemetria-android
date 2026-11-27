@@ -1,0 +1,198 @@
+[
+  {
+    "id": "atz_echo_on",
+    "command": "ATZ",
+    "raw": "ATZ\r\r\rELM327 v1.5\r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "Reset com eco ligado (padrão após ATZ)."
+  },
+  {
+    "id": "atz_no_echo",
+    "command": "ATZ",
+    "raw": "\r\rELM327 v1.5\r\r>",
+    "source": "Apêndice E.1",
+    "notes": "Reset visto com eco já desligado."
+  },
+  {
+    "id": "ate0_ok_echo",
+    "command": "ATE0",
+    "raw": "ATE0\rOK\r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "A resposta ao ATE0 ainda vem com eco."
+  },
+  {
+    "id": "ats0_rejected",
+    "command": "ATS0",
+    "raw": "?\r\r>",
+    "source": "Apêndice A (clones antigos)",
+    "notes": "Comando não reconhecido."
+  },
+  {
+    "id": "atdp_text",
+    "command": "ATDP",
+    "raw": "AUTO, ISO 15765-4 (CAN 11/500)\r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "Texto livre: espaços internos devem ser preservados."
+  },
+  {
+    "id": "atrv",
+    "command": "ATRV",
+    "raw": "12.6V\r\r>",
+    "source": "Apêndice A",
+    "notes": ""
+  },
+  {
+    "id": "0100_spaces",
+    "command": "0100",
+    "raw": "41 00 BE 1F B8 10 \r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "Quadro único, sem header, com espaços."
+  },
+  {
+    "id": "0100_searching",
+    "command": "0100",
+    "raw": "SEARCHING...\r41 00 BE 3F A8 13 \r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "Primeiro pedido após ATSP0."
+  },
+  {
+    "id": "0100_unable",
+    "command": "0100",
+    "raw": "SEARCHING...\rUNABLE TO CONNECT\r\r>",
+    "source": "Apêndice B",
+    "notes": "Ignição desligada."
+  },
+  {
+    "id": "0100_bus_init",
+    "command": "0100",
+    "raw": "BUS INIT: ...OK\r41 00 BE 3E B8 11 \r\r>",
+    "source": "Apêndice B",
+    "notes": "K-Line com init lento."
+  },
+  {
+    "id": "0100_two_ecus_headers",
+    "command": "0100",
+    "raw": "7E8 06 41 00 BE 3F A8 13 \r7E9 06 41 00 98 18 80 11 \r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "ATH1 com duas ECUs (motor e transmissão)."
+  },
+  {
+    "id": "010c_no_spaces",
+    "command": "010C",
+    "raw": "410C1AF8\r\r>",
+    "source": "Apêndice E.1",
+    "notes": "1AF8 = 6904 → 1726 rpm."
+  },
+  {
+    "id": "010c_header_can11",
+    "command": "010C",
+    "raw": "7E8 04 41 0C 1A F8 \r\r>",
+    "source": "§6.6.2",
+    "notes": "Header CAN 11 bits + PCI."
+  },
+  {
+    "id": "010c_kline_header",
+    "command": "010C",
+    "raw": "48 6B 10 41 0C 1A F8 22 \r\r>",
+    "source": "§6.6.2 (formato); checksum calculado",
+    "notes": "K-Line: 3 bytes de header + checksum (soma módulo 256)."
+  },
+  {
+    "id": "multi_pid_single_frame",
+    "command": "010C0D",
+    "raw": "41 0C 1A F8 0D 32 \r\r>",
+    "source": "§6.6.2 (formato); sintético",
+    "notes": "Dois PIDs num quadro único."
+  },
+  {
+    "id": "multi_pid_multi_frame",
+    "command": "010C0D11",
+    "raw": "008 \r0: 41 0C 1A F8 0D 32 \r1: 11 40 00 00 00 00 00 \r\r>",
+    "source": "§6.6.2 (formato); sintético",
+    "notes": "Três PIDs exigem ISO-TP: tamanho 8, segundo quadro com preenchimento."
+  },
+  {
+    "id": "vin_can_no_headers",
+    "command": "0902",
+    "raw": "014 \r0: 49 02 01 31 44 34 \r1: 47 50 30 30 52 35 35 \r2: 42 31 32 33 34 35 36 \r\r>",
+    "source": "ELM327DS (exemplo de VIN multi-quadro)",
+    "notes": "VIN 1D4GP00R55B123456."
+  },
+  {
+    "id": "vin_can_headers",
+    "command": "0902",
+    "raw": "7E8 10 14 49 02 01 31 44 34 \r7E8 21 47 50 30 30 52 35 35 \r7E8 22 42 31 32 33 34 35 36 \r\r>",
+    "source": "ELM327DS (formato); sintético",
+    "notes": "Mesmo VIN com ATH1: First Frame 10 14 + Consecutive Frames 21, 22."
+  },
+  {
+    "id": "vin_kline",
+    "command": "0902",
+    "raw": "49 02 01 00 00 00 31 \r49 02 02 44 34 47 50 \r49 02 03 30 30 52 35 \r49 02 04 35 42 31 32 \r49 02 05 33 34 35 36 \r\r>",
+    "source": "SAE J1979 (formato não-CAN); sintético",
+    "notes": "Cinco mensagens de 4 bytes; zeros à esquerda descartados."
+  },
+  {
+    "id": "no_data",
+    "command": "0152",
+    "raw": "NO DATA\r\r>",
+    "source": "Apêndice B",
+    "notes": ""
+  },
+  {
+    "id": "negative_response",
+    "command": "221310",
+    "raw": "7F 22 31 \r\r>",
+    "source": "§6.6.2",
+    "notes": "NRC 31 (requestOutOfRange)."
+  },
+  {
+    "id": "garbage_nul",
+    "command": "010D",
+    "raw": "\u0000\u000041 0D 00 \r\r>",
+    "source": "Apêndice B (clones enviam \\0)",
+    "notes": ""
+  },
+  {
+    "id": "stopped",
+    "command": "010C",
+    "raw": "STOPPED\r\r>",
+    "source": "Apêndice B",
+    "notes": "Envio antes do prompt: violação nossa."
+  },
+  {
+    "id": "lv_reset",
+    "command": "010C",
+    "raw": "LV RESET\r\r>",
+    "source": "Apêndice B",
+    "notes": ""
+  },
+  {
+    "id": "unexpected_reset",
+    "command": "010C",
+    "raw": "\r\rELM327 v1.5\r\r>",
+    "source": "Apêndice B",
+    "notes": "Banner no meio de uma resposta: o adaptador reiniciou."
+  },
+  {
+    "id": "can_error",
+    "command": "0100",
+    "raw": "CAN ERROR\r\r>",
+    "source": "Apêndice B",
+    "notes": ""
+  },
+  {
+    "id": "buffer_full",
+    "command": "010C",
+    "raw": "BUFFER FULL\r\r>",
+    "source": "Apêndice B",
+    "notes": ""
+  },
+  {
+    "id": "err94",
+    "command": "010C",
+    "raw": "ERR94\r\r>",
+    "source": "Apêndice B",
+    "notes": ""
+  }
+]

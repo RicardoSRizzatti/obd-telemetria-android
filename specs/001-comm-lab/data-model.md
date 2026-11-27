@@ -16,6 +16,7 @@ relatório JSON/Markdown).
 | `ElmStatus` | `OK, DATA, NO_DATA, UNKNOWN_COMMAND, UNABLE_TO_CONNECT, CAN_ERROR, BUS_ERROR, BUS_BUSY, FB_ERROR, DATA_ERROR, RX_ERROR, BUFFER_FULL, STOPPED, LV_RESET, ACT_ALERT, ADAPTER_ERROR, ADAPTER_RESET, NEGATIVE_RESPONSE, TIMEOUT, BLOCKED, LINK_LOST` | Mapeamento do Apêndice B; `isError` = tudo exceto `OK`, `DATA`, `NO_DATA`, `UNKNOWN_COMMAND`, `NEGATIVE_RESPONSE` |
 | `ObdProtocol` | `AUTO('0')`, `J1850_PWM('1')`, `J1850_VPW('2')`, `ISO_9141_2('3')`, `KWP_5BAUD('4')`, `KWP_FAST('5')`, `CAN_11_500('6')`, `CAN_29_500('7')`, `CAN_11_250('8')`, `CAN_29_250('9')`, `J1939('A')` | `isCan`, `isCan11`; `fromDpn("A6")` → `CAN_11_500`, `auto = true` |
 | `AdapterInfo` | `elmVersion`, `description` (`AT@1`), `isStn`, `stnInfo`, `voltage: Double?`, `unsupportedCommands: List<String>` | `isStn` = `STI` não respondeu `?` |
+| `ConnectionProfile` | `protocol: ObdProtocol = AUTO` | Mínimo na F01 (protocolo fixo opcional na inicialização); a F02 amplia (FR-02-01) |
 | `PidKey` | `value: String` | Formatos `01.0C`, `22.1310@7E0`, `APP.GPS_SPEED` (§6.4) |
 | `PidClass` | `FAST, MEDIUM, SLOW, ON_CONNECT` | Padrões do Apêndice C |
 | `TestId` | `T01 … T09` | — |

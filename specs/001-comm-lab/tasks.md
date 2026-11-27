@@ -47,14 +47,14 @@ todas as histórias
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase
 
 - [ ] T007 [P] Write tests for model utilities (`Vin.isValid`, `Vin.mask`, `ObdProtocol.fromDpn`, `PidKey`) in `core/model/src/test/kotlin/<pkg>/core/model/`
-- [ ] T008 Implement model types of data-model.md (`TransportKind`, `LinkError`, `LinkState`, `SessionState`, `ElmStatus`, `ObdProtocol`, `AdapterInfo`, `ConnectionProfile`, `PidKey`, `PidClass`, `TestId`, `TestStatus`, `TestResult`, `Strategy`, `ThroughputRow`, `Vin`) in `core/model/src/main/kotlin/<pkg>/core/model/`
+- [ ] T008 Implement model types of data-model.md (`TransportKind`, `LinkError`, `LinkState`, `SessionState`, `ElmStatus`, `ObdProtocol`, `AdapterInfo`, `ConnectionProfile`, `PidKey`, `PidClass`, `TestId`, `TestStatus`, `TestResult`, `Strategy`, `ThroughputRow`, `Vin`) in `core/model/src/main/kotlin/<pkg>/core/model/` — cita data-model.md `Vin.isValid`, `Vin.mask`, `ObdProtocol.fromDpn`, `ThroughputRow.status`, `ThroughputRow.approved`, `ConnectionProfile.protocol`
 - [ ] T009 Define `ObdTransport`, `TransportException` and GATT model types (data-model.md `GattService`, `GattCharacteristic`, `BlePair`) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
 - [ ] T010 [P] Write tests then implement the raw log JSONL codec (data-model.md `RawLogEntry`; contracts/file-formats.md) in `core/transport/src/main/kotlin/<pkg>/core/transport/RawLogJsonl.kt`
 - [ ] T011 Implement programmable `FakeTransport` (respostas por comando, latência, fragmentação aleatória, lixo, perda, desconexão após N comandos — §6.5.5) and datasheet golden files in `core/testing/src/main/kotlin/<pkg>/core/testing/` and `core/testing/src/main/resources/fixtures/elm/` (T-003)
 - [ ] T012 Write fragmentation tests (qualquer corte, byte a byte) then implement `ElmFramer` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/ElmFramer.kt` (T-010)
 - [ ] T013 Write tests then implement `ResponseNormalizer` and `ElmStatusDetector` (Apêndice B; research.md R5, R7) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-011)
 - [ ] T014 Write the allow/deny table test (§6.8, cada item) then implement `ReadOnlyCommandGuard` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/guard/` (T-012)
-- [ ] T015 Write tests then implement `DefaultElmSession.execute` (Mutex, timeouts + ressincronização R6, `BLOCKED` sem TX, `STOPPED`, `LINK_LOST`, RX não solicitado, `RawLogSink`) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-013)
+- [ ] T015 Write tests then implement `DefaultElmSession.execute` (Mutex, timeouts + ressincronização R6, `BLOCKED` sem TX, `STOPPED`, `LINK_LOST`, RX não solicitado, `RawLogSink`; teste de custo < 5 ms com fake de latência zero — NFR-02) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-013)
 - [ ] T016 Write tests then implement `initialize()` with the Apêndice A sequence (`?` registrado, fallback `ATWS`, `UNABLE TO CONNECT`, `AdapterInfo`, estados de data-model.md) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/InitSequence.kt` (T-013)
 - [ ] T017 [P] Write tests then implement `JsonlRawLogWriter` (limite 50 MB, evento `LOG_LIMIT`) and `VinMasking` for export (texto e hex `49 02`) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/log/`
 
@@ -89,10 +89,10 @@ do T07 (AC-01-1)
 
 - [ ] T024 [P] [US2] Write parser tests (quadro único, headers 11/29 bits, várias ECUs, ISO-TP com e sem header, multi-PID, NRC, K-Line, validação §6.6.2) then implement `ObdResponseParser` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/obd/` (T-014)
 - [ ] T025 [P] [US2] Write tests then implement `PidCatalog` (Apêndice C), `SupportedPids` and `VinParser` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/obd/` (T-015)
-- [ ] T026 [US2] Write tests then implement `ElmObdRequester` (pedido → `ObdResult`, dígito de respostas, multi-PID ≤ 6) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/obd/ElmObdRequester.kt`
+- [ ] T026 [US2] Write tests then implement `ElmObdRequester` (pedido → `ObdResult`, dígito de respostas; data-model.md `ObdRequest.pids`, `ObdRequest.responseCount`) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/obd/ElmObdRequester.kt`
 - [ ] T027 [P] [US2] Write tests then implement `Percentiles` and throughput measurement (research.md R11) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/Throughput.kt`
 - [ ] T028 [US2] Write tests then implement `CommLabRunner` T01–T06 (data-model.md `BatteryConfig`, `BatteryEvent`, `TestResult`) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (T-022)
-- [ ] T029 [US2] Write tests then implement T07–T08 (S1–S5 cumulativas, NOT_SUPPORTED em cascata, FAILED > 5%, escolha de N — research.md R9, restauração R8) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (T-022)
+- [ ] T029 [US2] Write tests then implement T07–T08 (S1–S5 cumulativas, NOT_SUPPORTED em cascata, data-model.md `ThroughputRow.status` e `ThroughputRow.approved`, escolha de N — research.md R9, restauração R8) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (T-022)
 - [ ] T030 [US2] Write tests then implement FR-01-16 (parado/confirmação, pausa > 5 km/h), FR-01-24 (uma reconexão), T09 guiado, cancelamento com relatório parcial (AC-01-5) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/CommLabRunner.kt`
 - [ ] T031 [US2] Write tests then implement `ReportBuilder` (JSON de contracts/file-formats.md, `BatteryPreset` de data-model.md) and `MarkdownReport` (pt-BR) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (FR-01-17)
 - [ ] T032 [US2] Implement CLI (`Args`, `Main`) per contracts/cli.md in `tools/cli/src/main/kotlin/<pkg>/tools/cli/` with args tests; validate against the emulator (quickstart §2) (T-023)
@@ -124,8 +124,8 @@ do T07 (AC-01-1)
 responde a `ATI`
 
 - [ ] T039 [P] [US4] Write tests then implement `KnownBleProfiles` (Apêndice D) and `GattPairSelector` (§6.5.1) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
-- [ ] T040 [US4] Implement `BleTransport` (Kable: serviços, par, sondagem `ATI` 2 s FR-01-07, MTU, fragmentação, status 133) in `transport/android/src/main/kotlin/<pkg>/transport/android/BleTransport.kt` (T-032)
-- [ ] T041 [P] [US4] Implement `ClassicTransport` (SPP seguro → inseguro, vigia de timeout, `cancelDiscovery`) in `transport/android/src/main/kotlin/<pkg>/transport/android/ClassicTransport.kt` (T-033)
+- [ ] T040 [US4] Implement `BleTransport` (Kable: serviços, par, sondagem `ATI` 2 s FR-01-07, MTU, fragmentação, status 133, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/BleTransport.kt` (T-032)
+- [ ] T041 [P] [US4] Implement `ClassicTransport` (SPP seguro → inseguro, vigia de timeout, `cancelDiscovery`, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/ClassicTransport.kt` (T-033)
 - [ ] T042 [US4] Implement BLE/Classic connect flow and GATT Inspector screen with manual pair change (FR-01-06, FR-01-10) in `app/src/main/kotlin/<pkg>/feature/commlab/gatt/` (T-040)
 
 ---
@@ -153,7 +153,7 @@ responde a `ATI`
 
 ## Phase 9: Polish & Cross-Cutting
 
-- [ ] T046 Review P6 lock across Comm Lab screens and `StrictMode` in debug (NFR-03) in `app/src/main/kotlin/<pkg>/` (T-044)
+- [ ] T046 Review P6 lock across Comm Lab screens, `StrictMode` in debug (NFR-03) and Kermit release config without VIN/GPS (NFR-12, P7) in `app/src/main/kotlin/<pkg>/` (T-044)
 - [ ] T047 [P] Update `README.md`, `CHANGELOG.md` (0.1.0) and `docs/` with how to build, test and run the emulator
 - [ ] T048 Run quickstart.md §1–§3 (N0/N1): `./gradlew check`, CLI contra o emulador, app no AVD; registrar o resultado
 - [ ] T049 [Manual — M5] Bancada e carros (T-050…T-053): matriz §7.6, gate §7.7, fixtures de campo mascaradas e testes de regressão

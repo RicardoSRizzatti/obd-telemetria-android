@@ -40,6 +40,12 @@
     <string name="status_speed">%1$d km/h</string>
     <string name="status_locked">Veículo em movimento: terminal e bateria bloqueados (acima de 5 km/h)</string>
     <string name="status_log_limit">Log bruto atingiu 50 MB: a gravação parou</string>
+    <string name="target_tcp">TCP %1$s</string>
+    <string name="target_ble">BLE %1$s</string>
+    <string name="target_classic">Clássico %1$s</string>
+    <string name="target_replay">Replay (%1$s) %2$s</string>
+    <string name="replay_mode_strict">estrito</string>
+    <string name="replay_mode_dictionary">dicionário</string>
 
     <!-- Erros de conexão (FR-01-09) -->
     <string name="error_no_permission">Sem permissão de Bluetooth. Conceda a permissão nas configurações do app.</string>
@@ -61,6 +67,8 @@
     <string name="connect_disconnect">Desconectar</string>
     <string name="connect_initialize">Inicializar (Apêndice A)</string>
     <string name="connect_invalid_port">Porta inválida</string>
+    <string name="connect_local_network_rationale">No Android 17 ou mais novo, conectar ao emulador no notebook ou a um adaptador Wi-Fi exige a permissão de acesso à rede local. Ela é pedida ao tocar em Conectar e não dá acesso à internet.</string>
+    <string name="connect_local_network_denied">Sem a permissão de rede local, o Android bloqueia a conexão TCP com o emulador ou o adaptador Wi-Fi. Conceda a permissão nas configurações do app.</string>
     <string name="adapter_info">Versão: %1$s\nDescrição: %2$s\nTensão: %3$s\nSTN: %4$s\nProtocolo: %5$s\nComandos recusados: %6$s</string>
     <string name="yes">sim</string>
     <string name="no">não</string>

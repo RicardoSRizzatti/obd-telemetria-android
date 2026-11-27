@@ -3,6 +3,8 @@
 
     <!-- TCP: emulador de ELM327 no notebook (FR-01-03). As permissões Bluetooth vêm de :transport:android. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 17+: conexões para a rede local (10.0.2.2, 192.168.x.x), pedida no contexto (ADR 0007). -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <application
         android:name=".ObdTelemetriaApp"

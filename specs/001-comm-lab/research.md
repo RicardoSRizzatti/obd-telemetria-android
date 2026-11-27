@@ -173,3 +173,12 @@ Observações:
   rejeita o formato e o T06 registra só o VIN. Comportamento a confirmar com adaptador real.
 - Latência de 0–1 ms (sem barramento real): os PIDs/s do emulador não servem de referência de
   desempenho; a referência vem do campo (§7.5) e do Torque Pro (§7.8).
+
+## R17 — Proteção de rede local do Android 17 (descoberta na validação N1)
+
+**Decisão:** declarar e pedir em tempo de execução `android.permission.ACCESS_LOCAL_NETWORK` (API
+37.0, *dangerous*) antes de conectar por TCP no Android 17+ (ADR 0007). Sem ela, o sistema destrói os
+sockets do app para `10.0.2.2`/`192.168.x.x` e a conexão termina em timeout.
+
+**Razão:** observado no AVD `Medium_Phone_API_37.0` (log `Destroyed live tcp sockets for uids`);
+confirmado no `api-versions.xml` da plataforma 37.2 e no `pm list permissions` do aparelho.

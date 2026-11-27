@@ -29,6 +29,8 @@ import io.github.ricardosrizzatti.obdtelemetria.core.model.LinkState
 import io.github.ricardosrizzatti.obdtelemetria.core.model.TestId
 import io.github.ricardosrizzatti.obdtelemetria.core.model.TestStatus
 import io.github.ricardosrizzatti.obdtelemetria.core.protocol.guard.DenyCode
+import io.github.ricardosrizzatti.obdtelemetria.core.transport.ReplayTransport
+import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection.ConnectionTarget
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection.ConnectionUiState
 
 /** Tela do Comm Lab: barra superior com voltar e a barra de estado da conexão sempre visível (FR-01-23). */
@@ -82,7 +84,7 @@ fun ConnectionStatusBar(
                 .semantics { liveRegion = LiveRegionMode.Polite },
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
-        val target = state.target?.label?.let { "$it · " }.orEmpty()
+        val target = state.target?.let { "${targetLabel(it)} · " }.orEmpty()
         Text(
             target + stringResource(R.string.status_line, linkText, state.session.name),
             style = MaterialTheme.typography.labelLarge,
@@ -107,6 +109,39 @@ fun ScreenColumn(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) { content() }
 }
+
+/** Rótulo do alvo da conexão em pt-BR (P10). */
+@Composable
+fun targetLabel(target: ConnectionTarget): String =
+    when (target) {
+        is ConnectionTarget.Tcp -> {
+            stringResource(R.string.target_tcp, target.address)
+        }
+
+        is ConnectionTarget.Ble -> {
+            stringResource(R.string.target_ble, target.name ?: target.address)
+        }
+
+        is ConnectionTarget.Classic -> {
+            stringResource(R.string.target_classic, target.name ?: target.address)
+        }
+
+        is ConnectionTarget.Replay -> {
+            stringResource(
+                R.string.target_replay,
+                stringResource(
+                    if (target.mode ==
+                        ReplayTransport.Mode.STRICT
+                    ) {
+                        R.string.replay_mode_strict
+                    } else {
+                        R.string.replay_mode_dictionary
+                    },
+                ),
+                target.file.parentFile?.name ?: target.file.name,
+            )
+        }
+    }
 
 @Composable
 fun linkErrorText(error: LinkError): String =

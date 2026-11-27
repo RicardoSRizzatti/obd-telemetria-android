@@ -677,6 +677,8 @@ Arquivos fora do banco, no armazenamento privado do app: logs brutos, relatório
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 <!-- TCP: emulador e, no futuro, adaptador Wi-Fi -->
 <uses-permission android:name="android.permission.INTERNET" />
+<!-- Android 17+: conexões para a rede local (10.0.2.2, 192.168.x.x) — ADR 0007 -->
+<uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 <!-- Serviço em primeiro plano (F02/F04) -->
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
@@ -689,6 +691,7 @@ Arquivos fora do banco, no armazenamento privado do app: logs brutos, relatório
 
 - Cada permissão entra no manifesto **junto com a feature que a usa** (ex.: `FOREGROUND_SERVICE_*` na F02, `FOREGROUND_SERVICE_LOCATION` e o uso de GPS só na F04), para não pedir nada sem necessidade nem complicar a revisão da Play.
 - Pedir cada permissão **no contexto**, com uma tela explicando o motivo. Tratar "não perguntar novamente" abrindo as configurações do app.
+- `ACCESS_LOCAL_NETWORK` (Android 17+, tempo de execução) é pedida ao conectar por TCP; sem ela o sistema derruba os sockets para endereços da rede local (ADR 0007).
 - `ACCESS_FINE_LOCATION` só é pedida em dois casos: varredura no Android 11 ou anterior (que também exige a localização do sistema ligada; o app detecta e orienta) e GPS no datalog.
 - Declarar as permissões à mão (não usar o artefato de permissões padrão do Kable), para manter o controle explícito.
 

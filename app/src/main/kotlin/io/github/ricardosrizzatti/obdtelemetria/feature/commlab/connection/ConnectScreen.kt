@@ -1,5 +1,13 @@
 package io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection
 
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -15,11 +23,16 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -99,6 +112,22 @@ fun ConnectScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val form by viewModel.form.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    var localNetworkDenied by remember { mutableStateOf(false) }
+    // ADR 0007: no Android 17+, conectar à rede local exige ACCESS_LOCAL_NETWORK, pedida no contexto.
+    val localNetwork =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            localNetworkDenied = !granted
+            if (granted) viewModel.connect()
+        }
+    val connect = {
+        if (LocalNetworkPermission.missing(context)) {
+            localNetwork.launch(LocalNetworkPermission.NAME)
+        } else {
+            localNetworkDenied = false
+            viewModel.connect()
+        }
+    }
     CommLabScaffold(stringResource(R.string.connect_title), state, onBack) { padding ->
         ScreenColumn(padding) {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -130,7 +159,7 @@ fun ConnectScreen(
                     )
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = viewModel::connect, enabled = !state.busy && form.portNumber != null) {
+                    Button(onClick = connect, enabled = !state.busy && form.portNumber != null) {
                         Text(stringResource(R.string.connect_action))
                     }
                     OutlinedButton(onClick = viewModel::initialize, enabled = state.connected && !state.locked) {
@@ -143,12 +172,44 @@ fun ConnectScreen(
                         Text(stringResource(R.string.commlab_terminal))
                     }
                 }
+                LocalNetworkNotice(denied = localNetworkDenied, context = context)
                 state.lastError?.let { Text(linkErrorText(it), color = MaterialTheme.colorScheme.error) }
                 form.initError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 state.adapter?.let { AdapterInfoText(it) }
             }
         }
     }
+}
+
+/** Explica a permissão de rede local antes do pedido e orienta quando ela foi negada (ADR 0007). */
+@Composable
+private fun LocalNetworkNotice(
+    denied: Boolean,
+    context: Context,
+) {
+    if (denied) {
+        Text(stringResource(R.string.connect_local_network_denied), color = MaterialTheme.colorScheme.error)
+        OutlinedButton(
+            onClick = {
+                context.startActivity(
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)),
+                )
+            },
+        ) { Text(stringResource(R.string.scan_open_settings)) }
+    } else if (LocalNetworkPermission.missing(context)) {
+        Text(stringResource(R.string.connect_local_network_rationale), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+/** `ACCESS_LOCAL_NETWORK` (API 37+, tempo de execução): necessária para TCP na rede local (ADR 0007). */
+object LocalNetworkPermission {
+    const val NAME = "android.permission.ACCESS_LOCAL_NETWORK"
+    private const val ANDROID_17 = 37
+
+    fun required(): Boolean = Build.VERSION.SDK_INT >= ANDROID_17
+
+    fun missing(context: Context): Boolean =
+        required() && ContextCompat.checkSelfPermission(context, NAME) != PackageManager.PERMISSION_GRANTED
 }
 
 @Composable

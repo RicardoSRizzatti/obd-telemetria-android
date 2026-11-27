@@ -12,7 +12,7 @@ import io.github.ricardosrizzatti.obdtelemetria.core.transport.RawLogJsonl
 object VinMasking {
     private const val MASK_BYTE = "2A" // '*'
     private const val MAX_LINE_PREFIX_TOKENS = 3 // PCI ou "49 02 0N" no começo de cada linha
-    private val HEX_PAIR = Regex("^[0-9A-Fa-f]{2}$")
+    private const val CAN11_HEADER_DIGITS = 3
     private val HEX_ONLY = Regex("^[0-9A-Fa-f]+$")
     private val FRAME_INDEX = Regex("^[0-9A-Fa-f]+:")
 
@@ -108,34 +108,36 @@ object VinMasking {
         return tokens
     }
 
+    /**
+     * Cada pedaço separado por espaço pode ser `N:`, um índice colado (`0:4902…`), um byte (`49`), um
+     * header ou linha de tamanho de 3 dígitos (`7E8`, `014`) ou uma sequência de bytes sem espaços, com
+     * ou sem header de 11 bits na frente (formato do ELM327-emulator: `0: 4902014D4154`).
+     */
     private fun tokenizeLine(
         line: String,
         offset: Int,
     ): List<ByteToken> {
         val result = mutableListOf<ByteToken>()
-        if (line.contains(' ')) {
-            var pos = 0
-            for (part in line.split(' ')) {
-                if (HEX_PAIR.matches(part)) {
-                    result += ByteToken(part.toInt(16), offset + pos, offset, result.size)
-                }
-                pos += part.length + 1
-            }
-            return result
-        }
-        var body = line
         var pos = 0
-        FRAME_INDEX.find(body)?.let {
-            pos = it.value.length
-            body = body.substring(pos)
-        }
-        if (!HEX_ONLY.matches(body)) return result
-        if (body.length % 2 == 1) {
-            pos += 3 // header CAN de 11 bits
-            body = body.drop(3)
-        }
-        for (k in body.indices step 2) {
-            result += ByteToken(body.substring(k, k + 2).toInt(16), offset + pos + k, offset, result.size)
+        for (part in line.split(' ')) {
+            var start = pos
+            var body = part
+            FRAME_INDEX.find(body)?.let {
+                start += it.value.length
+                body = body.substring(it.value.length)
+            }
+            if (body.isNotEmpty() && HEX_ONLY.matches(body)) {
+                if (body.length % 2 == 1) {
+                    // Ímpar: header CAN de 11 bits colado nos dados, ou um pedaço só de header/tamanho.
+                    val skip = minOf(CAN11_HEADER_DIGITS, body.length)
+                    start += skip
+                    body = body.drop(skip)
+                }
+                for (k in body.indices step 2) {
+                    result += ByteToken(body.substring(k, k + 2).toInt(16), offset + start + k, offset, result.size)
+                }
+            }
+            pos += part.length + 1
         }
         return result
     }

@@ -56,6 +56,18 @@ class VinMaskingTest {
     }
 
     @Test
+    fun `regression - masks frame index followed by unspaced hex (ELM327-emulator, N1)`() {
+        val fixture = Fixtures.emulator("emu_vin_can_mixed_spacing")
+        val emulatorVin = "MAT403096BNL00000"
+        val entries = listOf(RawLogEntry.Tx(0, "0902\r"), RawLogEntry.Rx(5, fixture.raw))
+        assertEquals(setOf(emulatorVin), LoggedVins.find(entries))
+        assertEquals(
+            "014\r0: 4902014D4154\r1: 2A2A2A2A2A2A42\r2: 2A2A2A2A2A2A2A\r\r>",
+            VinMasking.maskText(fixture.raw, listOf(emulatorVin)),
+        )
+    }
+
+    @Test
     fun `other responses are untouched`() {
         val raw = Fixtures.datasheet("0100_two_ecus_headers").raw
         assertEquals(raw, VinMasking.maskText(raw, listOf(vin)))

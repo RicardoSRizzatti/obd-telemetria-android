@@ -1,0 +1,16 @@
+[
+  {
+    "id": "emu_vin_can_mixed_spacing",
+    "command": "0902",
+    "raw": "014\r0: 4902014D4154\r1: 34303330393642\r2: 4E4C3030303030\r\r>",
+    "source": "ELM327-emulator 4.0.0, cenário car, com ATS0 (validação N1 de 2026-11-27)",
+    "notes": "Índice de quadro seguido de espaço e bytes sem espaços. VIN de exemplo do emulador: MAT403096BNL00000. Regressão: a máscara de exportação não reconhecia este formato."
+  },
+  {
+    "id": "emu_calid_no_frame_index",
+    "command": "0904",
+    "raw": "23490402333132\r4A363030300000\r00000000000041\r34373031303030\r00000000000000\r00000000000000\r\r>",
+    "source": "ELM327-emulator 4.0.0, cenário car, com ATS0 (validação N1 de 2026-11-27)",
+    "notes": "Multi-quadro sem o índice N: — formato a confirmar com adaptador real (research.md R16)."
+  }
+]

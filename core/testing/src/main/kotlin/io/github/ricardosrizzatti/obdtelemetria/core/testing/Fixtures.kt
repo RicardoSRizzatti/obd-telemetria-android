@@ -22,6 +22,11 @@ object Fixtures {
 
     fun datasheet(id: String): ElmFixture = datasheet.first { it.id == id }
 
+    /** Respostas reais do ELM327-emulator (N1), guardadas como regressão (P4). */
+    val emulator: List<ElmFixture> by lazy { load("fixtures/elm/emulator.json") }
+
+    fun emulator(id: String): ElmFixture = emulator.first { it.id == id }
+
     fun load(resource: String): List<ElmFixture> {
         val stream =
             Fixtures::class.java.classLoader.getResourceAsStream(resource)

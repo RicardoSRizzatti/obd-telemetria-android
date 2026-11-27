@@ -274,6 +274,8 @@ Estratégias do T07:
 | S4 | S3 + multi-PID (até 6 PIDs por pedido) | `010C0D11` + dígito | Só CAN |
 | S5 | S4 + endereçamento físico da ECU do motor | `ATSH7E0` + `ATCRA7E8` | Só CAN 11 bits |
 
+Predefinições de duração (editáveis): **Rápida** (T07 10 s por combinação, T08 1 min), **Completa** (T07 30 s, T08 5 min; padrão) e **Gate** (T07 30 s, T08 30 min).
+
 As estratégias são cumulativas. PIDs não suportados pelo veículo são pulados na escolha dos N PIDs. Se o adaptador recusar (`?`) o comando que uma estratégia acrescenta, ela fica NÃO SUPORTADO e as seguintes rodam sem ele. Cada otimização com erro ≤ 5% fica marcada como **aprovada** no relatório; essas marcações alimentam o perfil de conexão (FR-02-01).
 
 - **FR-01-16** A bateria só DEVE começar com o veículo parado: PID `0D` = 0, ou, se a velocidade ainda não estiver disponível, confirmação explícita do usuário. Se a velocidade passar de 5 km/h durante a execução, a bateria DEVE pausar (P6).
@@ -296,6 +298,7 @@ As estratégias são cumulativas. PIDs não suportados pelo veículo são pulado
 - **AC-01-3** *Dado* o clone conectado, *quando* rodo a bateria completa, *então* recebo um relatório com protocolo, VIN mascarado, PIDs suportados e taxa por estratégia, mesmo que algumas estratégias falhem.
 - **AC-01-4** *Dado* um comando proibido no terminal (ex.: `04`, `2EF190…`, `3101…`, `ATPP…`), *quando* tento enviar, *então* o app bloqueia, explica o motivo e o log bruto confirma que nada foi transmitido.
 - **AC-01-5** *Dado* que o adaptador desconecta no meio de um teste, *quando* o link cai, *então* o app mostra "Desconectado", marca o teste como INTERROMPIDO, não trava e permite exportar o relatório parcial.
+  *Esclarecimento (2026-11-27):* o app tenta reconectar **uma vez** (até 15 s); se voltar, refaz a inicialização e segue com os testes restantes; se não voltar (ou numa segunda queda), os restantes ficam PULADO e o relatório parcial é gerado.
 - **AC-01-6** *Dado* um log bruto exportado, *quando* o abro em modo replay, *então* o terminal e a bateria reproduzem as respostas gravadas.
 
 **Fora do escopo da F01:** painel, gravação de valores decodificados e histórico de sessões.
@@ -957,7 +960,7 @@ Tarefas de módulos independentes (por exemplo T-020/T-021 e T-031/T-033) podem 
 
 | # | Questão | Padrão proposto |
 |---|---|---|
-| Q1 | Nome do app e `applicationId` | A definir; provisório `com.exemplo.obdtelemetria` |
+| Q1 | Nome do app e `applicationId` | **Decidido (2026-11-27):** `io.github.ricardosrizzatti.obdtelemetria` |
 | Q2 | `minSdk` 26 (mais aparelhos) ou 29 (menos casos de permissão) | 26 |
 | Q3 | Licença do repositório | Privado/proprietário por enquanto |
 | Q4 | Código em inglês e UI em pt-BR | Sim |

@@ -69,9 +69,9 @@ todas as histórias
 **Independent Test**: emulador rodando → app conecta em `10.0.2.2:35000` → `ATZ`, `ATI`, `0100`
 respondem; `04` é bloqueado sem TX no log (AC-01-4)
 
-- [ ] T018 [P] [US1] Write integration test with a local `ServerSocket` then implement `TcpTransport` (`TCP_NODELAY`, timeout de conexão, laço de leitura 1 KB) in `core/transport/src/main/kotlin/<pkg>/core/transport/TcpTransport.kt` (T-020)
-- [ ] T019 [P] [US1] Add `tools/emulator/README.md`, `tools/emulator/start-emulator.ps1` and `tools/emulator/parked_car.py` (cenário car com `SPEED` = 0 — research.md R10)
-- [ ] T020 [US1] Write tests then implement `SpeedWatcher` (P6: observa `410D`, bloqueio > 5 km/h) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/SpeedWatcher.kt`
+- [X] T018 [P] [US1] Write integration test with a local `ServerSocket` then implement `TcpTransport` (`TCP_NODELAY`, timeout de conexão, laço de leitura 1 KB) in `core/transport/src/main/kotlin/<pkg>/core/transport/TcpTransport.kt` (T-020)
+- [X] T019 [P] [US1] Add `tools/emulator/README.md`, `tools/emulator/start-emulator.ps1` and `tools/emulator/parked_car.py` (cenário car com `SPEED` = 0 — research.md R10)
+- [X] T020 [US1] Write tests then implement `SpeedWatcher` (P6: observa `410D`, bloqueio > 5 km/h) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/SpeedWatcher.kt`
 - [ ] T021 [US1] Implement `CommLabConnection` (dono do transporte + sessão + log em `filesDir/commlab/`) and Hilt module in `app/src/main/kotlin/<pkg>/feature/commlab/connection/` and `app/src/main/kotlin/<pkg>/di/`
 - [ ] T022 [US1] Implement TCP connection screen (host:porta + atalhos FR-01-03, erros FR-01-09, barra de estado FR-01-23) in `app/src/main/kotlin/<pkg>/feature/commlab/connection/`
 - [ ] T023 [US1] Implement Terminal screen + ViewModel (FR-01-11…14, bloqueio P6/FR-01-22) with ViewModel tests over `FakeTransport` in `app/src/main/kotlin/<pkg>/feature/commlab/terminal/` and `app/src/test/kotlin/<pkg>/feature/commlab/terminal/` (T-041, T-043)

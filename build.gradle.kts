@@ -64,6 +64,9 @@ subprojects {
             }
         }
         tasks.withType<JavaCompile>().configureEach { options.release.set(17) }
+        tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileTestKotlin") {
+            compilerOptions.optIn.add("kotlinx.coroutines.ExperimentalCoroutinesApi")
+        }
         tasks.withType<Test>().configureEach {
             useJUnitPlatform()
             testLogging { events("failed") }

@@ -9,7 +9,10 @@ naming:
 style:
   MagicNumber:
     active: true
-    excludes: ['**/test/**', '**/androidTest/**', '**/testing/**']
+    # Fórmulas e máscaras do protocolo (Apêndice C, SAE J1979) ficam em tabelas no pacote obd.
+    excludes: ['**/test/**', '**/androidTest/**', '**/testing/**', '**/core/protocol/obd/**']
+    # Valores de manipulação de bytes e hexadecimal.
+    ignoreNumbers: ['-1', '0', '1', '2', '3', '4', '8', '16', '0x0F', '0xFF', '0x20', '0x7E', '0x7F', '0x40']
     ignorePropertyDeclaration: true
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreEnums: true
@@ -19,6 +22,8 @@ style:
     ignoreAnnotated: ['Preview']
   ReturnCount:
     max: 4
+    excludeGuardClauses: true
+    excludeReturnFromLambda: true
   ForbiddenComment:
     active: false
 complexity:

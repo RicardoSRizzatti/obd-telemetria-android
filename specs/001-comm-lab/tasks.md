@@ -51,12 +51,12 @@ todas as histórias
 - [X] T009 Define `ObdTransport`, `TransportException` and GATT model types (data-model.md `GattService`, `GattCharacteristic`, `BlePair`) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
 - [X] T010 [P] Write tests then implement the raw log JSONL codec (data-model.md `RawLogEntry`; contracts/file-formats.md) in `core/transport/src/main/kotlin/<pkg>/core/transport/RawLogJsonl.kt`
 - [X] T011 Implement programmable `FakeTransport` (respostas por comando, latência, fragmentação aleatória, lixo, perda, desconexão após N comandos — §6.5.5) and datasheet golden files in `core/testing/src/main/kotlin/<pkg>/core/testing/` and `core/testing/src/main/resources/fixtures/elm/` (T-003)
-- [ ] T012 Write fragmentation tests (qualquer corte, byte a byte) then implement `ElmFramer` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/ElmFramer.kt` (T-010)
-- [ ] T013 Write tests then implement `ResponseNormalizer` and `ElmStatusDetector` (Apêndice B; research.md R5, R7) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-011)
-- [ ] T014 Write the allow/deny table test (§6.8, cada item) then implement `ReadOnlyCommandGuard` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/guard/` (T-012)
-- [ ] T015 Write tests then implement `DefaultElmSession.execute` (Mutex, timeouts + ressincronização R6, `BLOCKED` sem TX, `STOPPED`, `LINK_LOST`, RX não solicitado, `RawLogSink`; teste de custo < 5 ms com fake de latência zero — NFR-02) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-013)
-- [ ] T016 Write tests then implement `initialize()` with the Apêndice A sequence (`?` registrado, fallback `ATWS`, `UNABLE TO CONNECT`, `AdapterInfo`, estados de data-model.md) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/InitSequence.kt` (T-013)
-- [ ] T017 [P] Write tests then implement `JsonlRawLogWriter` (limite 50 MB, evento `LOG_LIMIT`) and `VinMasking` for export (texto e hex `49 02`) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/log/`
+- [X] T012 Write fragmentation tests (qualquer corte, byte a byte) then implement `ElmFramer` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/ElmFramer.kt` (T-010)
+- [X] T013 Write tests then implement `ResponseNormalizer` and `ElmStatusDetector` (Apêndice B; research.md R5, R7) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-011)
+- [X] T014 Write the allow/deny table test (§6.8, cada item) then implement `ReadOnlyCommandGuard` in `core/protocol/src/main/kotlin/<pkg>/core/protocol/guard/` (T-012)
+- [X] T015 Write tests then implement `DefaultElmSession.execute` (Mutex, timeouts + ressincronização R6, `BLOCKED` sem TX, `STOPPED`, `LINK_LOST`, RX não solicitado, `RawLogSink`; teste de custo < 5 ms com fake de latência zero — NFR-02) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/` (T-013)
+- [X] T016 Write tests then implement `initialize()` with the Apêndice A sequence (`?` registrado, fallback `ATWS`, `UNABLE TO CONNECT`, `AdapterInfo`, estados de data-model.md) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/InitSequence.kt` (T-013)
+- [X] T017 [P] Write tests then implement `JsonlRawLogWriter` (limite 50 MB, evento `LOG_LIMIT`) and `VinMasking` for export (texto e hex `49 02`) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/log/`
 
 **Checkpoint**: núcleo de comunicação pronto e testado contra o `FakeTransport`
 

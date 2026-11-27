@@ -26,11 +26,11 @@ subprojects {
     extensions.configure<SpotlessExtension> {
         kotlin {
             target("src/**/*.kt")
-            ktlint(rootProject.libs.versions.ktlint.get())
+            ktlint(rootProject.libs.versions.ktlint.get()).setEditorConfigPath(rootProject.file(".editorconfig"))
         }
         kotlinGradle {
             target("*.gradle.kts")
-            ktlint(rootProject.libs.versions.ktlint.get())
+            ktlint(rootProject.libs.versions.ktlint.get()).setEditorConfigPath(rootProject.file(".editorconfig"))
         }
     }
 

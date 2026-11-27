@@ -91,10 +91,9 @@ class DefaultElmSession(
     /** Milissegundos desde o início da sessão (campo `t` do log bruto). */
     fun now(): Long = start.elapsedNow().inWholeMilliseconds
 
-    /** Registra um evento no log bruto (ex.: início e fim de teste). */
-    fun event(
+    override fun event(
         name: String,
-        detail: String = "",
+        detail: String,
     ) = rawLog.record(RawLogEntry.Event(now(), name, detail))
 
     /** Para de observar o transporte. */
@@ -135,6 +134,8 @@ class DefaultElmSession(
             event("BLOCKED", "$clean — ${decision.reason}")
             return ElmResponse(clean, emptyList(), "", ElmStatus.BLOCKED, ZERO, decision)
         }
+        // O observador do transporte roda em outra coroutine: sincroniza com o estado atual antes de usar o link.
+        onLinkState(transport.state.value)
         if (linkDown) return linkLost(clean, ZERO)
         drainUnsolicited()
         val previous = _state.value

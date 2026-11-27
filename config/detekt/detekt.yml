@@ -20,6 +20,8 @@ style:
     ignoreAnnotation: true
   UnusedPrivateFunction:
     ignoreAnnotated: ['Preview']
+  MaxLineLength:
+    maxLineLength: 140
   ReturnCount:
     max: 4
     excludeGuardClauses: true

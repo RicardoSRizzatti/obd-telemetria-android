@@ -51,6 +51,14 @@ class ElmScript(
         vararg responses: String,
     ): ElmScript = apply { obdWithHeaders[normalize(request)] = responses.toMutableList() }
 
+    /** Resposta calculada a cada pedido (ex.: velocidade controlada pelo teste). */
+    fun onDynamic(
+        request: String,
+        provider: () -> String,
+    ): ElmScript = apply { dynamic[normalize(request)] = provider }
+
+    private val dynamic = mutableMapOf<String, () -> String>()
+
     override fun respond(command: String): String {
         val raw = command.trim()
         val norm = normalize(raw)
@@ -74,6 +82,7 @@ class ElmScript(
             }
 
             cmd == "ATD" -> {
+                echo = true
                 headers = false
                 spaces = true
                 searched = false
@@ -153,10 +162,33 @@ class ElmScript(
             if (headers && obdWithHeaders.containsKey(key)) {
                 next(obdWithHeaders, "H:$key", key)?.split('\n')
             } else {
-                next(obd, "N:$key", key)?.split('\n')?.map { if (headers) withHeader(it) else it }
+                (singleResponse(key) ?: composeMultiPid(key))?.split('\n')?.map { if (headers) withHeader(it) else it }
             }
         if (lines == null) return searchPrefix + line("NO DATA")
         return searchPrefix + lines.joinToString("") { line(format(it)) }
+    }
+
+    private fun singleResponse(key: String): String? = dynamic[key]?.invoke() ?: next(obd, "N:$key", key)
+
+    /**
+     * Pedido multi-PID do modo 01 (`010C0D11`) montado a partir das respostas individuais; acima de 7
+     * bytes usa o formato ISO-TP do `ATCAF1` sem header (`008` / `0: …` / `1: …`, com preenchimento).
+     */
+    private fun composeMultiPid(key: String): String? {
+        if (!key.startsWith("01") || key.length <= 4 || key.length % 2 == 1) return null
+        val payload = mutableListOf("41")
+        for (pid in key.drop(2).chunked(2)) {
+            val single = singleResponse("01$pid") ?: return null
+            payload += single.trim().split(' ').filter { it.isNotEmpty() }.drop(1)
+        }
+        if (payload.size <= SINGLE_FRAME_BYTES) return payload.joinToString(" ")
+        val frames = mutableListOf("%03X".format(payload.size))
+        frames += "0: " + payload.take(FIRST_FRAME_BYTES).joinToString(" ")
+        payload.drop(FIRST_FRAME_BYTES).chunked(SINGLE_FRAME_BYTES).forEachIndexed { i, chunk ->
+            val padded = chunk + List(SINGLE_FRAME_BYTES - chunk.size) { "00" }
+            frames += "${(i + 1) % 16}: " + padded.joinToString(" ")
+        }
+        return frames.joinToString("\n")
     }
 
     private fun next(
@@ -208,6 +240,8 @@ class ElmScript(
 
     companion object {
         const val PROMPT = "\r>"
+        private const val SINGLE_FRAME_BYTES = 7
+        private const val FIRST_FRAME_BYTES = 6
         private val KNOWN_OK_PREFIXES =
             listOf("ATL", "ATAT", "ATST", "ATCAF", "ATCRA", "ATSH", "ATTP", "ATPC", "ATMA", "STPRS")
 

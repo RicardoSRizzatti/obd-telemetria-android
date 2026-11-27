@@ -53,6 +53,14 @@ interface ElmSession {
         command: String,
         timeout: Duration = 1.seconds,
     ): ElmResponse
+
+    /** Registra um evento (`EV`) no log bruto, ex.: início e fim de teste. */
+    fun event(
+        name: String,
+        detail: String = "",
+    ) {
+        // Implementações sem log bruto ignoram.
+    }
 }
 
 /** "Conectou, mas não respondeu como ELM327" (FR-01-09). */

@@ -40,3 +40,6 @@ google-services.json
 # Python venvs (ELM327-emulator)
 .venv/
 __pycache__/
+
+# Logs do ELM327-emulator (gerados no diretório de trabalho)
+elm.log*

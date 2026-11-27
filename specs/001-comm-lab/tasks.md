@@ -154,8 +154,8 @@ responde a `ATI`
 ## Phase 9: Polish & Cross-Cutting
 
 - [X] T046 Review P6 lock across Comm Lab screens, `StrictMode` in debug (NFR-03) and Kermit release config without VIN/GPS (NFR-12, P7) in `app/src/main/kotlin/<pkg>/` (T-044)
-- [ ] T047 [P] Update `README.md`, `CHANGELOG.md` (0.1.0) and `docs/` with how to build, test and run the emulator
-- [ ] T048 Run quickstart.md §1–§3 (N0/N1): `./gradlew check`, CLI contra o emulador, app no AVD; registrar o resultado
+- [X] T047 [P] Update `README.md`, `CHANGELOG.md` (0.1.0) and `docs/` with how to build, test and run the emulator
+- [X] T048 Run quickstart.md §1–§3 (N0/N1): `./gradlew check`, CLI contra o emulador, app no AVD; registrar o resultado
 - [ ] T049 [Manual — M5] Bancada e carros (T-050…T-053): matriz §7.6, gate §7.7, fixtures de campo mascaradas e testes de regressão
 
 ---
@@ -183,3 +183,13 @@ responde a `ATI`
 3. **Hardware**: US3 + US4 (precisam do clone para validar de verdade).
 4. **Evidência**: US5 + US6.
 5. **Gate**: T049 em campo, pelo desenvolvedor.
+
+---
+
+## Phase 10: Convergence
+
+- [ ] T050 Add Compose UI tests (terminal blocking a forbidden command, status bar states) in `app/src/androidTest/kotlin/<pkg>/feature/commlab/` per plan: Testing — Compose UI Test (partial)
+- [ ] T051 Let the user choose which tests the battery runs (app screen and CLI `--tests`) in `app/src/main/kotlin/<pkg>/feature/commlab/battery/BatteryScreen.kt` and `tools/cli/src/main/kotlin/<pkg>/tools/cli/Args.kt` per FR-01-15 (partial)
+- [ ] T052 Expose replay speed (original or accelerated, data-model.md `ReplayTransport` latency factor) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/ReportsScreen.kt` per FR-01-21 (partial)
+- [ ] T053 Emit `SessionState.RECONNECTING` during the single reconnection attempt in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/CommLabRunner.kt` per data-model.md `SessionState` transitions (partial)
+- [ ] T054 Map initialization errors and battery block reasons to codes rendered from `strings.xml` in `app/src/main/kotlin/<pkg>/feature/commlab/` per Constitution P10 (partial)

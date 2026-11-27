@@ -33,3 +33,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Claude Code local settings (may hold private data)
+.claude/settings.local.json

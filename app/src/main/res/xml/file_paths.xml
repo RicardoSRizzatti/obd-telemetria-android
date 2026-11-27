@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só a pasta de exportação (cópias já mascaradas) é compartilhada (P7, FR-01-19). -->
+<paths>
+    <cache-path
+        name="export"
+        path="export/" />
+</paths>

@@ -72,9 +72,9 @@ respondem; `04` é bloqueado sem TX no log (AC-01-4)
 - [X] T018 [P] [US1] Write integration test with a local `ServerSocket` then implement `TcpTransport` (`TCP_NODELAY`, timeout de conexão, laço de leitura 1 KB) in `core/transport/src/main/kotlin/<pkg>/core/transport/TcpTransport.kt` (T-020)
 - [X] T019 [P] [US1] Add `tools/emulator/README.md`, `tools/emulator/start-emulator.ps1` and `tools/emulator/parked_car.py` (cenário car com `SPEED` = 0 — research.md R10)
 - [X] T020 [US1] Write tests then implement `SpeedWatcher` (P6: observa `410D`, bloqueio > 5 km/h) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/elm/SpeedWatcher.kt`
-- [ ] T021 [US1] Implement `CommLabConnection` (dono do transporte + sessão + log em `filesDir/commlab/`) and Hilt module in `app/src/main/kotlin/<pkg>/feature/commlab/connection/` and `app/src/main/kotlin/<pkg>/di/`
-- [ ] T022 [US1] Implement TCP connection screen (host:porta + atalhos FR-01-03, erros FR-01-09, barra de estado FR-01-23) in `app/src/main/kotlin/<pkg>/feature/commlab/connection/`
-- [ ] T023 [US1] Implement Terminal screen + ViewModel (FR-01-11…14, bloqueio P6/FR-01-22) with ViewModel tests over `FakeTransport` in `app/src/main/kotlin/<pkg>/feature/commlab/terminal/` and `app/src/test/kotlin/<pkg>/feature/commlab/terminal/` (T-041, T-043)
+- [X] T021 [US1] Implement `CommLabConnection` (dono do transporte + sessão + log em `filesDir/commlab/`) and Hilt module in `app/src/main/kotlin/<pkg>/feature/commlab/connection/` and `app/src/main/kotlin/<pkg>/di/`
+- [X] T022 [US1] Implement TCP connection screen (host:porta + atalhos FR-01-03, erros FR-01-09, barra de estado FR-01-23) in `app/src/main/kotlin/<pkg>/feature/commlab/connection/`
+- [X] T023 [US1] Implement Terminal screen + ViewModel (FR-01-11…14, bloqueio P6/FR-01-22) with ViewModel tests over `FakeTransport` in `app/src/main/kotlin/<pkg>/feature/commlab/terminal/` and `app/src/test/kotlin/<pkg>/feature/commlab/terminal/` (T-041, T-043)
 
 **Checkpoint**: US1 funcional no Android Emulator contra o ELM327-emulator
 
@@ -96,8 +96,8 @@ do T07 (AC-01-1)
 - [X] T030 [US2] Write tests then implement FR-01-16 (parado/confirmação, pausa > 5 km/h), FR-01-24 (uma reconexão), T09 guiado, cancelamento com relatório parcial (AC-01-5) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/CommLabRunner.kt`
 - [X] T031 [US2] Write tests then implement `ReportBuilder` (JSON de contracts/file-formats.md, `BatteryPreset` de data-model.md) and `MarkdownReport` (pt-BR) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (FR-01-17)
 - [X] T032 [US2] Implement CLI (`Args`, `Main`) per contracts/cli.md in `tools/cli/src/main/kotlin/<pkg>/tools/cli/` with args tests; validate against the emulator (quickstart §2) (T-023)
-- [ ] T033 [US2] Implement Battery screen + ViewModel (predefinições, progresso, diálogos parado/T09, pausa, link caiu) in `app/src/main/kotlin/<pkg>/feature/commlab/battery/` (T-042)
-- [ ] T034 [US2] Implement Reports list + viewer (arquivos em `filesDir/commlab/`) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/` (T-042)
+- [X] T033 [US2] Implement Battery screen + ViewModel (predefinições, progresso, diálogos parado/T09, pausa, link caiu) in `app/src/main/kotlin/<pkg>/feature/commlab/battery/` (T-042)
+- [X] T034 [US2] Implement Reports list + viewer (arquivos em `filesDir/commlab/`) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/` (T-042)
 
 **Checkpoint**: AC-01-1 e AC-01-5 verificáveis sem hardware
 
@@ -112,7 +112,7 @@ do T07 (AC-01-1)
 - [X] T035 [P] [US3] Write tests then implement `DeviceClassifier` (FR-01-01 nomes/serviços; FR-01-05 dual) and `ScanThrottle` (5 inícios/30 s) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
 - [X] T036 [US3] Implement permission requirements and Bluetooth/location availability (Android ≤ 11 e ≥ 12) in `transport/android/src/main/kotlin/<pkg>/transport/android/BluetoothAvailability.kt` (T-030)
 - [X] T037 [US3] Implement `BleScanner` (Kable, parada em 15 s, `ScanThrottle`) and `ClassicScanner` (pareados, descoberta, pareamento do sistema) in `transport/android/src/main/kotlin/<pkg>/transport/android/` (T-031)
-- [ ] T038 [US3] Implement Scan screen with in-context permission rationale and PIN guidance (FR-01-02) in `app/src/main/kotlin/<pkg>/feature/commlab/scan/` (T-040)
+- [X] T038 [US3] Implement Scan screen with in-context permission rationale and PIN guidance (FR-01-02) in `app/src/main/kotlin/<pkg>/feature/commlab/scan/` (T-040)
 
 ---
 
@@ -126,7 +126,7 @@ responde a `ATI`
 - [X] T039 [P] [US4] Write tests then implement `KnownBleProfiles` (Apêndice D) and `GattPairSelector` (§6.5.1) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
 - [X] T040 [US4] Implement `BleTransport` (Kable: serviços, par, sondagem `ATI` 2 s FR-01-07, MTU, fragmentação, status 133, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/BleTransport.kt` (T-032)
 - [X] T041 [P] [US4] Implement `ClassicTransport` (SPP seguro → inseguro, vigia de timeout, `cancelDiscovery`, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/ClassicTransport.kt` (T-033)
-- [ ] T042 [US4] Implement BLE/Classic connect flow and GATT Inspector screen with manual pair change (FR-01-06, FR-01-10) in `app/src/main/kotlin/<pkg>/feature/commlab/gatt/` (T-040)
+- [X] T042 [US4] Implement BLE/Classic connect flow and GATT Inspector screen with manual pair change (FR-01-06, FR-01-10) in `app/src/main/kotlin/<pkg>/feature/commlab/gatt/` (T-040)
 
 ---
 
@@ -136,7 +136,7 @@ responde a `ATI`
 
 **Independent Test**: exportar após uma bateria e conferir o VIN mascarado no relatório e nos RX
 
-- [ ] T043 [US5] Implement export (cópias mascaradas em `cacheDir/export/`, `FileProvider`, `ACTION_SEND_MULTIPLE`, opção "mascarar VIN" ligada) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/Exporter.kt` and `app/src/main/res/xml/file_paths.xml` (FR-01-19, T-042)
+- [X] T043 [US5] Implement export (cópias mascaradas em `cacheDir/export/`, `FileProvider`, `ACTION_SEND_MULTIPLE`, opção "mascarar VIN" ligada) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/Exporter.kt` and `app/src/main/res/xml/file_paths.xml` (FR-01-19, T-042)
 
 ---
 
@@ -147,13 +147,13 @@ responde a `ATI`
 **Independent Test**: abrir log em replay → terminal e bateria reproduzem as respostas (AC-01-6)
 
 - [X] T044 [P] [US6] Write tests then implement `ReplayTransport` (estrito e dicionário, latência original/acelerada) in `core/transport/src/main/kotlin/<pkg>/core/transport/ReplayTransport.kt` (T-021)
-- [ ] T045 [US6] Implement replay selection (abrir arquivo pelo seletor do sistema ou relatório salvo) in `app/src/main/kotlin/<pkg>/feature/commlab/replay/` (T-043)
+- [X] T045 [US6] Implement replay selection (abrir arquivo pelo seletor do sistema ou relatório salvo) in `app/src/main/kotlin/<pkg>/feature/commlab/replay/` (T-043)
 
 ---
 
 ## Phase 9: Polish & Cross-Cutting
 
-- [ ] T046 Review P6 lock across Comm Lab screens, `StrictMode` in debug (NFR-03) and Kermit release config without VIN/GPS (NFR-12, P7) in `app/src/main/kotlin/<pkg>/` (T-044)
+- [X] T046 Review P6 lock across Comm Lab screens, `StrictMode` in debug (NFR-03) and Kermit release config without VIN/GPS (NFR-12, P7) in `app/src/main/kotlin/<pkg>/` (T-044)
 - [ ] T047 [P] Update `README.md`, `CHANGELOG.md` (0.1.0) and `docs/` with how to build, test and run the emulator
 - [ ] T048 Run quickstart.md §1–§3 (N0/N1): `./gradlew check`, CLI contra o emulador, app no AVD; registrar o resultado
 - [ ] T049 [Manual — M5] Bancada e carros (T-050…T-053): matriz §7.6, gate §7.7, fixtures de campo mascaradas e testes de regressão

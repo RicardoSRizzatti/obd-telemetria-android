@@ -1,14 +1,201 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
     <string name="app_name">OBD Telemetria</string>
 
     <!-- Navegação -->
     <string name="nav_home">Início</string>
     <string name="nav_commlab">Comm Lab</string>
+    <string name="action_back">Voltar</string>
 
     <!-- Início -->
     <string name="home_title">OBD Telemetria</string>
     <string name="home_subtitle">Versão %1$s · somente leitura</string>
     <string name="home_commlab_description">Laboratório de comunicação: conecte ao adaptador OBD2, use o terminal e rode a bateria de testes.</string>
     <string name="home_open_commlab">Abrir o Comm Lab</string>
+
+    <!-- Comm Lab: menu -->
+    <string name="commlab_title">Comm Lab</string>
+    <string name="commlab_connect">Conectar por rede (emulador)</string>
+    <string name="commlab_connect_desc">TCP host:porta — ELM327-emulator no notebook ou adaptador Wi-Fi.</string>
+    <string name="commlab_scan">Procurar adaptadores</string>
+    <string name="commlab_scan_desc">Varredura BLE e Bluetooth Clássico, com candidatos OBD destacados.</string>
+    <string name="commlab_gatt">Inspetor GATT</string>
+    <string name="commlab_gatt_desc">Serviços, características, propriedades e MTU do adaptador BLE.</string>
+    <string name="commlab_terminal">Terminal</string>
+    <string name="commlab_terminal_desc">Comandos manuais com TX/RX brutos, sempre pelo filtro somente leitura.</string>
+    <string name="commlab_battery">Bateria de testes</string>
+    <string name="commlab_battery_desc">T01–T09: protocolo, ECUs, PIDs, VIN e taxa, com relatório.</string>
+    <string name="commlab_reports">Relatórios e logs</string>
+    <string name="commlab_reports_desc">Sessões gravadas: ver, exportar (VIN mascarado) e reproduzir em replay.</string>
+
+    <!-- Barra de estado (FR-01-23) -->
+    <string name="status_disconnected">Desconectado</string>
+    <string name="status_connecting">Conectando…</string>
+    <string name="status_connected">Conectado</string>
+    <string name="status_failed">Falha</string>
+    <string name="status_line">%1$s · sessão %2$s</string>
+    <string name="status_metrics">comandos: %1$d · erros: %2$d · última latência: %3$s</string>
+    <string name="status_no_latency">—</string>
+    <string name="status_latency_ms">%1$d ms</string>
+    <string name="status_speed">%1$d km/h</string>
+    <string name="status_locked">Veículo em movimento: terminal e bateria bloqueados (acima de 5 km/h)</string>
+    <string name="status_log_limit">Log bruto atingiu 50 MB: a gravação parou</string>
+
+    <!-- Erros de conexão (FR-01-09) -->
+    <string name="error_no_permission">Sem permissão de Bluetooth. Conceda a permissão nas configurações do app.</string>
+    <string name="error_bluetooth_off">Bluetooth desligado. Ligue o Bluetooth e tente de novo.</string>
+    <string name="error_location_off">Localização desligada. No Android 11 ou anterior, a varredura Bluetooth exige a localização do sistema ligada.</string>
+    <string name="error_out_of_range">Adaptador fora de alcance ou desligado. Verifique a ignição e a distância.</string>
+    <string name="error_refused">Conexão recusada. Outro app pode estar conectado ao adaptador.</string>
+    <string name="error_not_elm">Conectou, mas não respondeu como ELM327.</string>
+    <string name="error_timeout">Tempo esgotado ao conectar (10 s).</string>
+    <string name="error_io">Falha de comunicação: %1$s</string>
+
+    <!-- Conexão TCP (FR-01-03) -->
+    <string name="connect_title">Conexão por rede</string>
+    <string name="connect_host">Host</string>
+    <string name="connect_port">Porta</string>
+    <string name="connect_shortcut_emulator">Emulador (10.0.2.2:35000)</string>
+    <string name="connect_shortcut_wifi">Adaptador Wi-Fi (192.168.0.10:35000)</string>
+    <string name="connect_action">Conectar</string>
+    <string name="connect_disconnect">Desconectar</string>
+    <string name="connect_initialize">Inicializar (Apêndice A)</string>
+    <string name="connect_invalid_port">Porta inválida</string>
+    <string name="adapter_info">Versão: %1$s\nDescrição: %2$s\nTensão: %3$s\nSTN: %4$s\nProtocolo: %5$s\nComandos recusados: %6$s</string>
+    <string name="yes">sim</string>
+    <string name="no">não</string>
+    <string name="none">nenhum</string>
+    <string name="unknown">—</string>
+
+    <!-- Varredura (FR-01-01, 02, 04, 05) -->
+    <string name="scan_title">Procurar adaptadores</string>
+    <string name="scan_permission_rationale">Para encontrar o adaptador OBD, o app precisa de permissão para procurar e conectar a dispositivos Bluetooth por perto. No Android 11 ou anterior, o sistema exige também a permissão de localização; o app não usa a sua localização.</string>
+    <string name="scan_grant">Conceder permissão</string>
+    <string name="scan_open_settings">Abrir configurações do app</string>
+    <string name="scan_start">Varrer por 15 s</string>
+    <string name="scan_running">Varrendo…</string>
+    <string name="scan_classic_discovery">Descoberta clássica</string>
+    <string name="scan_throttled">O Android limita a 5 varreduras a cada 30 s. Aguarde %1$d s.</string>
+    <string name="scan_empty">Nenhum dispositivo ainda.</string>
+    <string name="scan_chip_ble">BLE</string>
+    <string name="scan_chip_classic">Clássico</string>
+    <string name="scan_chip_dual">Dual</string>
+    <string name="scan_chip_candidate">Candidato OBD</string>
+    <string name="scan_chip_bonded">Pareado</string>
+    <string name="scan_rssi">%1$d dBm</string>
+    <string name="scan_unnamed">(sem nome)</string>
+    <string name="scan_connect_ble">Conectar por BLE</string>
+    <string name="scan_connect_classic">Conectar por Clássico</string>
+    <string name="scan_pair">Parear</string>
+    <string name="scan_pair_hint">Para usar o Bluetooth Clássico, pareie o adaptador pelo sistema. O PIN costuma ser 1234 ou 0000.</string>
+    <string name="scan_open_bt_settings">Abrir Bluetooth do sistema</string>
+    <string name="cancel">Cancelar</string>
+
+    <!-- Inspetor GATT (FR-01-06, FR-01-10) -->
+    <string name="gatt_title">Inspetor GATT</string>
+    <string name="gatt_not_ble">Conecte um adaptador por BLE para ver os serviços.</string>
+    <string name="gatt_mtu">MTU negociado: %1$s</string>
+    <string name="gatt_pair">Par em uso: escrita %1$s · notificação %2$s (%3$s, %4$s)</string>
+    <string name="gatt_service">Serviço %1$s</string>
+    <string name="gatt_characteristic">%1$s — %2$s</string>
+    <string name="gatt_use_write">Usar para escrita</string>
+    <string name="gatt_use_notify">Usar para notificação</string>
+    <string name="gatt_apply">Reconectar com o par escolhido</string>
+    <string name="gatt_selected">Escolha manual: escrita %1$s · notificação %2$s</string>
+
+    <!-- Terminal (FR-01-11 a 14) -->
+    <string name="terminal_title">Terminal</string>
+    <string name="terminal_input">Comando (o \\r é adicionado)</string>
+    <string name="terminal_send">Enviar</string>
+    <string name="terminal_hex">Hex</string>
+    <string name="terminal_ascii">ASCII</string>
+    <string name="terminal_clear">Limpar</string>
+    <string name="terminal_not_connected">Conecte a um adaptador para usar o terminal.</string>
+    <string name="terminal_blocked">%1$s não foi enviado: %2$s</string>
+    <string name="terminal_waiting">Aguardando o prompt &gt; do comando anterior…</string>
+
+    <!-- Motivos de bloqueio do CommandGuard (P1, §6.8) -->
+    <string name="deny_empty">comando vazio</string>
+    <string name="deny_malformed">formato inválido (só hexadecimal ou comandos AT/ST, sem caracteres de controle)</string>
+    <string name="deny_too_long">pedido maior que 7 bytes</string>
+    <string name="deny_adapter_memory_write">AT@3 grava a memória do adaptador</string>
+    <string name="deny_programmable_parameter">ATPP altera parâmetros programáveis do adaptador</string>
+    <string name="deny_baud_rate">mudar a velocidade serial pode deixar o adaptador inacessível</string>
+    <string name="deny_monitor_not_allowed">ATMA só é permitido no Comm Lab</string>
+    <string name="deny_at_not_allowed">comando AT fora da lista de permissões</string>
+    <string name="deny_st_not_allowed">comando ST fora da lista de permissões</string>
+    <string name="deny_clear_dtc">apaga códigos de falha (fora desta versão)</string>
+    <string name="deny_system_control">controle de sistemas do veículo</string>
+    <string name="deny_session_control">muda a sessão de diagnóstico da ECU</string>
+    <string name="deny_ecu_reset">reinicia a ECU</string>
+    <string name="deny_security_access">acesso de segurança à ECU</string>
+    <string name="deny_communication_control">controle de comunicação da ECU</string>
+    <string name="deny_write">escrita na ECU</string>
+    <string name="deny_actuator_control">aciona atuadores</string>
+    <string name="deny_routine">executa rotinas na ECU</string>
+    <string name="deny_download_upload">download/upload de memória da ECU</string>
+    <string name="deny_tester_present">mantém sessão de diagnóstico ativa</string>
+    <string name="deny_dtc_control">controle de gravação de códigos de falha</string>
+    <string name="deny_service_not_allowed">serviço fora da lista de leitura</string>
+
+    <!-- Bateria (FR-01-15 a 17, FR-01-24) -->
+    <string name="battery_title">Bateria de testes</string>
+    <string name="battery_preset">Predefinição</string>
+    <string name="battery_preset_quick">Rápida</string>
+    <string name="battery_preset_full">Completa</string>
+    <string name="battery_preset_gate">Gate</string>
+    <string name="battery_t07_seconds">T07: segundos por combinação</string>
+    <string name="battery_t08_seconds">T08: segundos de estabilidade</string>
+    <string name="battery_t09">Incluir T09 (reconexão guiada)</string>
+    <string name="battery_start">Iniciar bateria</string>
+    <string name="battery_stop">Parar</string>
+    <string name="battery_not_connected">Conecte a um adaptador para rodar a bateria.</string>
+    <string name="battery_blocked">A bateria não começou: %1$s</string>
+    <string name="battery_paused">Pausada: veículo a %1$d km/h. Retoma quando o veículo parar.</string>
+    <string name="battery_link_lost">Desconectado. Tentando reconectar uma vez (até 15 s)…</string>
+    <string name="battery_reconnected">Reconectado em %1$d ms; seguindo com os testes restantes.</string>
+    <string name="battery_finished">Bateria concluída. Relatório salvo em Relatórios e logs.</string>
+    <string name="battery_partial">Bateria interrompida. Relatório parcial salvo em Relatórios e logs.</string>
+    <string name="battery_throughput">Taxa (T07)</string>
+    <string name="battery_row">%1$s × %2$d PIDs: %3$.1f PIDs/s · p50 %4$d ms · p95 %5$d ms · erro %6$.1f%% · %7$s</string>
+    <string name="battery_confirm_title">Veículo parado?</string>
+    <string name="battery_confirm_text">A velocidade do veículo ainda não está disponível. Confirme que o veículo está parado e freado antes de iniciar.</string>
+    <string name="battery_confirm_yes">Está parado</string>
+    <string name="battery_ignition_title">T09 — reconexão</string>
+    <string name="battery_ignition_text">Desligue a ignição (ou tire o adaptador), espere alguns segundos, religue e toque em \"Religuei\". O app mede o tempo até voltar a ler.</string>
+    <string name="battery_ignition_done">Religuei</string>
+    <string name="battery_skip">Pular</string>
+    <string name="test_t01">T01 Inicialização</string>
+    <string name="test_t02">T02 Identificação do adaptador</string>
+    <string name="test_t03">T03 Protocolo</string>
+    <string name="test_t04">T04 ECUs</string>
+    <string name="test_t05">T05 PIDs suportados</string>
+    <string name="test_t06">T06 VIN e calibração</string>
+    <string name="test_t07">T07 Taxa</string>
+    <string name="test_t08">T08 Estabilidade</string>
+    <string name="test_t09">T09 Reconexão (guiado)</string>
+    <string name="test_running">em andamento…</string>
+    <string name="test_status_passed">PASSOU</string>
+    <string name="test_status_failed">FALHOU</string>
+    <string name="test_status_not_supported">NÃO SUPORTADO</string>
+    <string name="test_status_skipped">PULADO</string>
+    <string name="test_status_interrupted">INTERROMPIDO</string>
+    <string name="test_result">%1$s · %2$d ms</string>
+
+    <!-- Relatórios, exportação e replay (FR-01-17 a 21) -->
+    <string name="reports_title">Relatórios e logs</string>
+    <string name="reports_empty">Nenhuma sessão gravada ainda.</string>
+    <string name="reports_open_file">Abrir log para replay…</string>
+    <string name="reports_size">%1$s · %2$s</string>
+    <string name="reports_has_report">com relatório</string>
+    <string name="reports_only_log">só log bruto</string>
+    <string name="report_detail_title">Sessão %1$s</string>
+    <string name="report_no_report">Esta sessão tem só o log bruto.</string>
+    <string name="report_mask_vin">Mascarar VIN na exportação</string>
+    <string name="report_export">Exportar</string>
+    <string name="report_share_title">Exportar log e relatório</string>
+    <string name="report_replay_dictionary">Replay (dicionário)</string>
+    <string name="report_replay_strict">Replay (estrito)</string>
+    <string name="report_delete">Apagar</string>
+    <string name="report_import_failed">Não foi possível abrir o arquivo.</string>
 </resources>

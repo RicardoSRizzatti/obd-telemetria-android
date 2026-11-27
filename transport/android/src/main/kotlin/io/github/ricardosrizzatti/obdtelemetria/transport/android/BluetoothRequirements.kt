@@ -1,6 +1,7 @@
 package io.github.ricardosrizzatti.obdtelemetria.transport.android
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
@@ -21,6 +22,8 @@ enum class BluetoothIssue { NOT_SUPPORTED, MISSING_PERMISSION, BLUETOOTH_OFF, LO
 object BluetoothRequirements {
     private const val ANDROID_12 = Build.VERSION_CODES.S
 
+    // As constantes do Android 12 só são usadas quando sdk >= 31 (o Lint não enxerga o parâmetro).
+    @SuppressLint("InlinedApi")
     fun scanPermissions(sdk: Int = Build.VERSION.SDK_INT): List<String> =
         if (sdk >= ANDROID_12) {
             listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
@@ -28,6 +31,7 @@ object BluetoothRequirements {
             listOf(Manifest.permission.ACCESS_FINE_LOCATION)
         }
 
+    @SuppressLint("InlinedApi")
     fun connectPermissions(sdk: Int = Build.VERSION.SDK_INT): List<String> =
         if (sdk >= ANDROID_12) listOf(Manifest.permission.BLUETOOTH_CONNECT) else emptyList()
 

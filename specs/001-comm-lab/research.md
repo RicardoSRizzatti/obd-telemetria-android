@@ -160,3 +160,16 @@ evento de aviso.
 **Decisão:** `applicationId`/`namespace` base `io.github.ricardosrizzatti.obdtelemetria`; pacotes dos
 módulos: `…core.model`, `…core.transport`, `…core.protocol`, `…core.testing`, `…transport.android`,
 `…tools.cli` e `…` (app). `versionName 0.1.0`, `versionCode 1`.
+
+## R16 — Resultado N1 com o ELM327-emulator 4.0.0 (2026-11-27)
+
+CLI de bancada contra `parked_car.py` (cenário `car`, porta 35000), predefinição QUICK com T07 de 2 s
+e T08 de 10 s: T01–T06 **PASSOU**, T07 com tabela preenchida, T08 **PASSOU**, T09 PULADO (guiado). O
+emulador se identifica como STN1100 (responde a `STI`), anuncia 42 PIDs no modo 01 e VIN `WP0…`.
+Observações:
+
+- O emulador responde `?` a pedidos multi-PID (`010C0D1`): a S4 fica NÃO SUPORTADO, como previsto.
+- As respostas a `0904` e `090A` vêm sem o índice de quadro do `ATCAF1` (`23490402…`); o parser
+  rejeita o formato e o T06 registra só o VIN. Comportamento a confirmar com adaptador real.
+- Latência de 0–1 ms (sem barramento real): os PIDs/s do emulador não servem de referência de
+  desempenho; a referência vem do campo (§7.5) e do Torque Pro (§7.8).

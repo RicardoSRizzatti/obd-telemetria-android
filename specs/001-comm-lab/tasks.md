@@ -95,7 +95,7 @@ do T07 (AC-01-1)
 - [X] T029 [US2] Write tests then implement T07–T08 (S1–S5 cumulativas, NOT_SUPPORTED em cascata, data-model.md `ThroughputRow.status` e `ThroughputRow.approved`, escolha de N — research.md R9, restauração R8) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (T-022)
 - [X] T030 [US2] Write tests then implement FR-01-16 (parado/confirmação, pausa > 5 km/h), FR-01-24 (uma reconexão), T09 guiado, cancelamento com relatório parcial (AC-01-5) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/CommLabRunner.kt`
 - [X] T031 [US2] Write tests then implement `ReportBuilder` (JSON de contracts/file-formats.md, `BatteryPreset` de data-model.md) and `MarkdownReport` (pt-BR) in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/` (FR-01-17)
-- [ ] T032 [US2] Implement CLI (`Args`, `Main`) per contracts/cli.md in `tools/cli/src/main/kotlin/<pkg>/tools/cli/` with args tests; validate against the emulator (quickstart §2) (T-023)
+- [X] T032 [US2] Implement CLI (`Args`, `Main`) per contracts/cli.md in `tools/cli/src/main/kotlin/<pkg>/tools/cli/` with args tests; validate against the emulator (quickstart §2) (T-023)
 - [ ] T033 [US2] Implement Battery screen + ViewModel (predefinições, progresso, diálogos parado/T09, pausa, link caiu) in `app/src/main/kotlin/<pkg>/feature/commlab/battery/` (T-042)
 - [ ] T034 [US2] Implement Reports list + viewer (arquivos em `filesDir/commlab/`) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/` (T-042)
 

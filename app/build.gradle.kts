@@ -20,8 +20,8 @@ android {
         applicationId = "io.github.ricardosrizzatti.obdtelemetria"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = providers.gradleProperty("obd.versionCode").get().toInt()
+        versionName = providers.gradleProperty("obd.versionName").get()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

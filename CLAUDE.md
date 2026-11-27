@@ -31,7 +31,7 @@
 - Stack: Kotlin 2.4.21 (bytecode 17), AGP 9.5.2 com Kotlin embutido, Gradle 9.9.2, Compose BOM 2026.11.01,
   Material 3 Adaptive, Navigation Compose tipada, Hilt 2.60.1 (só :app), Kable 0.46.0, coroutines 1.11.0,
   kotlinx-serialization 1.13.0, Kermit 2.2.0; testes JUnit 5.14.5 + kotlin.test + Turbine; Kover 0.9.9;
-  Spotless/ktlint 1.8.0; detekt 1.23.8.
+  Spotless/ktlint 1.8.0; detekt 2.0.0-alpha.6 (ADR 0006). compileSdk 37.2 (minor), targetSdk 37.
 - Módulos da F01: :core:model, :core:transport, :core:protocol, :core:testing, :transport:android,
   :tools:cli, :app (sem :core:data). FakeTransport fica em :core:testing.
 - Pacote base: io.github.ricardosrizzatti.obdtelemetria

@@ -36,3 +36,7 @@ google-services.json
 
 # Claude Code local settings (may hold private data)
 .claude/settings.local.json
+
+# Python venvs (ELM327-emulator)
+.venv/
+__pycache__/

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OBD Telemetria</string>
+
+    <!-- Navegação -->
+    <string name="nav_home">Início</string>
+    <string name="nav_commlab">Comm Lab</string>
+
+    <!-- Início -->
+    <string name="home_title">OBD Telemetria</string>
+    <string name="home_subtitle">Versão %1$s · somente leitura</string>
+    <string name="home_commlab_description">Laboratório de comunicação: conecte ao adaptador OBD2, use o terminal e rode a bateria de testes.</string>
+    <string name="home_open_commlab">Abrir o Comm Lab</string>
+</resources>

@@ -1,0 +1,44 @@
+# Ajustes sobre a configuração padrão do detekt 2.0 (buildUponDefaultConfig = true). Ver ADR 0006.
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable', 'Test']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+  MatchingDeclarationName:
+    active: false
+style:
+  MagicNumber:
+    active: true
+    excludes: ['**/test/**', '**/androidTest/**', '**/testing/**']
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreEnums: true
+    ignoreNamedArgument: true
+    ignoreAnnotation: true
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+  ReturnCount:
+    max: 4
+  ForbiddenComment:
+    active: false
+complexity:
+  LongParameterList:
+    allowedFunctionParameters: 8
+    allowedConstructorParameters: 9
+    ignoreDefaultParameters: true
+  LongMethod:
+    allowedLines: 80
+    excludes: ['**/test/**']
+  TooManyFunctions:
+    excludes: ['**/test/**']
+    allowedFunctionsPerFile: 20
+    allowedFunctionsPerClass: 20
+  CyclomaticComplexMethod:
+    allowedComplexity: 20
+  NestedBlockDepth:
+    allowedDepth: 5
+exceptions:
+  TooGenericExceptionCaught:
+    active: false
+  SwallowedException:
+    active: false

@@ -28,7 +28,8 @@ em 2026-11-27 no Maven Central, Google Maven, Gradle Plugin Portal e PyPI.
 | JUnit 4 / AndroidX Test (ext 1.3.0, runner 1.7.0, espresso 3.7.0) | 4.13.2 | Testes instrumentados |
 | Kover | 0.9.9 | |
 | Spotless / ktlint | 8.9.0 / 1.8.0 | |
-| detekt | 1.23.8 | Ver R3 |
+| detekt | 2.0.0-alpha.6 | Ver R3 e ADR 0006 (o 1.23.8 não roda no JDK 25) |
+| compileSdk | 37 (versão menor 2, `android-37.2`) | Compose 1.13/AndroidX exigem ≥ 37.1; `targetSdk` continua 37 |
 
 **Razão:** versões estáveis mais recentes no momento do scaffold, como pede §6.1. O AGP fica na
 mesma versão que o Android Studio instalado conhece, para a sincronização não reclamar.
@@ -51,10 +52,10 @@ mais lento e dependente de rede).
 
 ## R3 — detekt com Kotlin 2.4
 
-**Decisão:** detekt 1.23.8 (última estável). Ele embute o compilador Kotlin 2.0.21, então a
-configuração `detekt` do Gradle fica fixada em Kotlin 2.0.21 por `resolutionStrategy`. Se o detekt
-falhar ao analisar sintaxe do Kotlin 2.4 ou rodar no JDK 25, a alternativa é o `dev.detekt`
-2.0.0-alpha.6, registrada em ADR.
+**Decisão (revista no scaffold):** detekt **2.0.0-alpha.6** (`dev.detekt`), que embute o Kotlin
+2.4.10; `jvmTarget` das tarefas fixado em 17 e a configuração `detekt` fixada no Kotlin 2.4.10. O
+1.23.8 foi testado e falhou antes de analisar qualquer arquivo: o Kotlin 2.0.21 embutido não reconhece
+o JDK 25 (`--jvm-target 25` e a versão `25.0.4`). Registrado no ADR 0006.
 
 **Razão:** a especificação exige detekt no `./gradlew check`; a linha 2.x ainda é alfa.
 

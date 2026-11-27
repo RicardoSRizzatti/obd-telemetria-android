@@ -30,12 +30,12 @@ comportamento mudou, um commit (Conventional Commits).
 
 **Purpose**: scaffold multi-módulo, qualidade e CI
 
-- [ ] T001 Create Gradle wrapper 9.9.2, `settings.gradle.kts`, root `build.gradle.kts`, `gradle/libs.versions.toml` (versões de research.md R1), `gradle.properties` e `.gitattributes`
-- [ ] T002 [P] Create JVM module skeletons `core/model`, `core/transport`, `core/protocol`, `core/testing`, `tools/cli` with `build.gradle.kts` (kotlin jvm, bytecode 17, JUnit 5) per research.md R2
-- [ ] T003 [P] Create Android library skeleton `transport/android/build.gradle.kts` (AGP 9 built-in Kotlin, minSdk 26, compileSdk 37) and its manifest with Bluetooth permissions of §6.10
-- [ ] T004 Create `:app` skeleton: `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`, `<pkg>/ObdTelemetriaApp.kt` (Hilt), `<pkg>/MainActivity.kt`, `NavigationSuiteScaffold` com Início e Comm Lab, `res/values/strings.xml` pt-BR — pronto quando `./gradlew :app:assembleDebug` funciona
-- [ ] T005 Configure quality gates: Spotless + ktlint, detekt (`config/detekt/detekt.yml`, Kotlin fixado para a configuração detekt — research.md R3), Kover com regra ≥ 80% de linhas nos `:core:*`, Android Lint; `./gradlew check` verde
-- [ ] T006 [P] Add CI workflow `.github/workflows/ci.yml` (JDK 17+, cache Gradle, `./gradlew check :app:assembleDebug`, artefatos APK/relatórios/Kover)
+- [X] T001 Create Gradle wrapper 9.9.2, `settings.gradle.kts`, root `build.gradle.kts`, `gradle/libs.versions.toml` (versões de research.md R1), `gradle.properties` e `.gitattributes`
+- [X] T002 [P] Create JVM module skeletons `core/model`, `core/transport`, `core/protocol`, `core/testing`, `tools/cli` with `build.gradle.kts` (kotlin jvm, bytecode 17, JUnit 5) per research.md R2
+- [X] T003 [P] Create Android library skeleton `transport/android/build.gradle.kts` (AGP 9 built-in Kotlin, minSdk 26, compileSdk 37) and its manifest with Bluetooth permissions of §6.10
+- [X] T004 Create `:app` skeleton: `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`, `<pkg>/ObdTelemetriaApp.kt` (Hilt), `<pkg>/MainActivity.kt`, `NavigationSuiteScaffold` com Início e Comm Lab, `res/values/strings.xml` pt-BR — pronto quando `./gradlew :app:assembleDebug` funciona
+- [X] T005 Configure quality gates: Spotless + ktlint, detekt (`config/detekt/detekt.yml`, Kotlin fixado para a configuração detekt — research.md R3), Kover com regra ≥ 80% de linhas nos `:core:*`, Android Lint; `./gradlew check` verde
+- [X] T006 [P] Add CI workflow `.github/workflows/ci.yml` (JDK 17+, cache Gradle, `./gradlew check :app:assembleDebug`, artefatos APK/relatórios/Kover)
 
 ---
 

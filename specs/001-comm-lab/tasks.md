@@ -110,8 +110,8 @@ do T07 (AC-01-1)
 **Independent Test**: adaptador em bancada aparece como candidato OBD em ≤ 15 s (AC-01-2)
 
 - [X] T035 [P] [US3] Write tests then implement `DeviceClassifier` (FR-01-01 nomes/serviços; FR-01-05 dual) and `ScanThrottle` (5 inícios/30 s) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
-- [ ] T036 [US3] Implement permission requirements and Bluetooth/location availability (Android ≤ 11 e ≥ 12) in `transport/android/src/main/kotlin/<pkg>/transport/android/BluetoothAvailability.kt` (T-030)
-- [ ] T037 [US3] Implement `BleScanner` (Kable, parada em 15 s, `ScanThrottle`) and `ClassicScanner` (pareados, descoberta, pareamento do sistema) in `transport/android/src/main/kotlin/<pkg>/transport/android/` (T-031)
+- [X] T036 [US3] Implement permission requirements and Bluetooth/location availability (Android ≤ 11 e ≥ 12) in `transport/android/src/main/kotlin/<pkg>/transport/android/BluetoothAvailability.kt` (T-030)
+- [X] T037 [US3] Implement `BleScanner` (Kable, parada em 15 s, `ScanThrottle`) and `ClassicScanner` (pareados, descoberta, pareamento do sistema) in `transport/android/src/main/kotlin/<pkg>/transport/android/` (T-031)
 - [ ] T038 [US3] Implement Scan screen with in-context permission rationale and PIN guidance (FR-01-02) in `app/src/main/kotlin/<pkg>/feature/commlab/scan/` (T-040)
 
 ---
@@ -124,8 +124,8 @@ do T07 (AC-01-1)
 responde a `ATI`
 
 - [X] T039 [P] [US4] Write tests then implement `KnownBleProfiles` (Apêndice D) and `GattPairSelector` (§6.5.1) in `core/transport/src/main/kotlin/<pkg>/core/transport/`
-- [ ] T040 [US4] Implement `BleTransport` (Kable: serviços, par, sondagem `ATI` 2 s FR-01-07, MTU, fragmentação, status 133, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/BleTransport.kt` (T-032)
-- [ ] T041 [P] [US4] Implement `ClassicTransport` (SPP seguro → inseguro, vigia de timeout, `cancelDiscovery`, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/ClassicTransport.kt` (T-033)
+- [X] T040 [US4] Implement `BleTransport` (Kable: serviços, par, sondagem `ATI` 2 s FR-01-07, MTU, fragmentação, status 133, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/BleTransport.kt` (T-032)
+- [X] T041 [P] [US4] Implement `ClassicTransport` (SPP seguro → inseguro, vigia de timeout, `cancelDiscovery`, erros FR-01-09 → data-model.md `LinkError.kind`) in `transport/android/src/main/kotlin/<pkg>/transport/android/ClassicTransport.kt` (T-033)
 - [ ] T042 [US4] Implement BLE/Classic connect flow and GATT Inspector screen with manual pair change (FR-01-06, FR-01-10) in `app/src/main/kotlin/<pkg>/feature/commlab/gatt/` (T-040)
 
 ---

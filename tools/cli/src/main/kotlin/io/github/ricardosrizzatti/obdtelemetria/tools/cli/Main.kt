@@ -114,6 +114,7 @@ class CommLabCli(
             base.copy(
                 t07PerCombination = args.t07PerCombination ?: base.t07PerCombination,
                 t08Duration = args.t08Duration ?: base.t08Duration,
+                tests = args.tests,
             )
         val context =
             ReportContext(

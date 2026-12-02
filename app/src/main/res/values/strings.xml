@@ -154,7 +154,8 @@
     <string name="battery_preset_gate">Gate</string>
     <string name="battery_t07_seconds">T07: segundos por combinação</string>
     <string name="battery_t08_seconds">T08: segundos de estabilidade</string>
-    <string name="battery_t09">Incluir T09 (reconexão guiada)</string>
+    <string name="battery_tests">Testes a rodar (T09 é guiado: pede para desligar e religar a ignição)</string>
+    <string name="battery_tests_empty">Escolha ao menos um teste.</string>
     <string name="battery_start">Iniciar bateria</string>
     <string name="battery_stop">Parar</string>
     <string name="battery_not_connected">Conecte a um adaptador para rodar a bateria.</string>

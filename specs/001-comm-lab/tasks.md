@@ -189,7 +189,7 @@ responde a `ATI`
 ## Phase 10: Convergence
 
 - [ ] T050 Add Compose UI tests (terminal blocking a forbidden command, status bar states) in `app/src/androidTest/kotlin/<pkg>/feature/commlab/` per plan: Testing — Compose UI Test (partial)
-- [ ] T051 Let the user choose which tests the battery runs (app screen and CLI `--tests`) in `app/src/main/kotlin/<pkg>/feature/commlab/battery/BatteryScreen.kt` and `tools/cli/src/main/kotlin/<pkg>/tools/cli/Args.kt` per FR-01-15 (partial)
+- [X] T051 Let the user choose which tests the battery runs (app screen and CLI `--tests`) in `app/src/main/kotlin/<pkg>/feature/commlab/battery/BatteryScreen.kt` and `tools/cli/src/main/kotlin/<pkg>/tools/cli/Args.kt` per FR-01-15 (partial)
 - [ ] T052 Expose replay speed (original or accelerated, data-model.md `ReplayTransport` latency factor) in `app/src/main/kotlin/<pkg>/feature/commlab/reports/ReportsScreen.kt` per FR-01-21 (partial)
 - [X] T053 Emit `SessionState.RECONNECTING` during the single reconnection attempt in `core/protocol/src/main/kotlin/<pkg>/core/protocol/commlab/CommLabRunner.kt` per data-model.md `SessionState` transitions (partial)
 - [ ] T054 Map initialization errors and battery block reasons to codes rendered from `strings.xml` in `app/src/main/kotlin/<pkg>/feature/commlab/` per Constitution P10 (partial)

@@ -1,5 +1,6 @@
 package io.github.ricardosrizzatti.obdtelemetria.tools.cli
 
+import io.github.ricardosrizzatti.obdtelemetria.core.model.TestId
 import io.github.ricardosrizzatti.obdtelemetria.core.protocol.commlab.BatteryPreset
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -27,6 +28,14 @@ class ArgsTest {
             )
         assertEquals(Args("10.0.2.2", 35001, true, BatteryPreset.FULL, 5.seconds, 20.seconds, "x", true), args)
         assertTrue(Args.parse(listOf("-h")).help)
+    }
+
+    @Test
+    fun `selects the tests to run (FR-01-15)`() {
+        assertEquals(TestId.entries.toSet(), Args.parse(emptyList()).tests)
+        assertEquals(setOf(TestId.T01, TestId.T03, TestId.T07), Args.parse(listOf("--tests", "t01, T03,T07")).tests)
+        assertFailsWith<Args.Invalid> { Args.parse(listOf("--tests", "T01,T10")) }
+        assertFailsWith<Args.Invalid> { Args.parse(listOf("--tests", "")) }
     }
 
     @Test

@@ -47,12 +47,22 @@ data class BatteryForm(
     val preset: BatteryPreset = BatteryPreset.FULL,
     val t07Seconds: String = preset.t07PerCombination.inWholeSeconds.toString(),
     val t08Seconds: String = preset.t08Duration.inWholeSeconds.toString(),
-    val t09Enabled: Boolean = false,
+    /** Sequência configurável (FR-01-15); o T09 é guiado e fica fora por padrão. */
+    val tests: Set<TestId> = TestId.entries.toSet() - TestId.T09,
 ) {
+    fun toggle(id: TestId): BatteryForm = copy(tests = if (id in tests) tests - id else tests + id)
+
     fun toConfig(): BatteryConfig? {
+        if (tests.isEmpty()) return null
         val t07 = t07Seconds.toLongOrNull()?.takeIf { it > 0 } ?: return null
         val t08 = t08Seconds.toLongOrNull()?.takeIf { it > 0 } ?: return null
-        return BatteryConfig(preset = preset, t07PerCombination = t07.seconds, t08Duration = t08.seconds, t09Enabled = t09Enabled)
+        return BatteryConfig(
+            preset = preset,
+            tests = tests,
+            t07PerCombination = t07.seconds,
+            t08Duration = t08.seconds,
+            t09Enabled = TestId.T09 in tests,
+        )
     }
 }
 
@@ -68,13 +78,13 @@ class BatteryViewModel
         private val _form = MutableStateFlow(BatteryForm())
         val form = _form.asStateFlow()
 
-        fun preset(preset: BatteryPreset) = _form.update { BatteryForm(preset = preset, t09Enabled = it.t09Enabled) }
+        fun preset(preset: BatteryPreset) = _form.update { BatteryForm(preset = preset, tests = it.tests) }
 
         fun t07(value: String) = _form.update { it.copy(t07Seconds = value.filter(Char::isDigit)) }
 
         fun t08(value: String) = _form.update { it.copy(t08Seconds = value.filter(Char::isDigit)) }
 
-        fun t09(enabled: Boolean) = _form.update { it.copy(t09Enabled = enabled) }
+        fun toggleTest(id: TestId) = _form.update { it.toggle(id) }
 
         fun start() {
             _form.value.toConfig()?.let(controller::start)
@@ -194,10 +204,18 @@ private fun BatteryConfigSection(
             modifier = Modifier.weight(1f),
         )
     }
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Switch(checked = form.t09Enabled, onCheckedChange = viewModel::t09, enabled = idle)
-        Text(stringResource(R.string.battery_t09))
+    Text(stringResource(R.string.battery_tests), style = MaterialTheme.typography.titleSmall)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        TestId.entries.forEach { id ->
+            FilterChip(
+                selected = id in form.tests,
+                onClick = { viewModel.toggleTest(id) },
+                enabled = idle,
+                label = { Text(id.name) },
+            )
+        }
     }
+    if (form.tests.isEmpty()) Text(stringResource(R.string.battery_tests_empty), color = MaterialTheme.colorScheme.error)
 }
 
 @Composable

@@ -14,6 +14,7 @@
 | `--t08-seconds <n>` | da predefinição | Duração do T08 |
 | `--out <dir>` | `build/commlab` | Pasta de saída |
 | `--confirm-stationary` | desligado | Confirma veículo parado quando a velocidade não estiver disponível |
+| `--tests T01,T03,…` | todos | Testes a rodar (FR-01-15, sequência configurável) |
 
 - Saída: `<data>_report.json`, `<data>_report.md` e `<data>_raw.jsonl` em `--out`; resumo legível no
   stdout.

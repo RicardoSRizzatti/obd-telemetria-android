@@ -40,6 +40,7 @@ class CommLabRunnerTest {
         val events: List<BatteryEvent>,
         val fake: FakeTransport,
         val runner: CommLabRunner,
+        val session: DefaultElmSession,
     ) {
         val finished get() = events.last() as BatteryEvent.Finished
         val report get() = finished.report
@@ -69,7 +70,7 @@ class CommLabRunnerTest {
                 context = context,
                 timeSource = testScheduler.timeSource,
             )
-        return Run(runner.run().toList(), fake, runner)
+        return Run(runner.run().toList(), fake, runner, session)
     }
 
     @Test
@@ -221,6 +222,32 @@ class CommLabRunnerTest {
         }
 
     @Test
+    fun `session reports RECONNECTING during the single attempt (data-model transitions)`() =
+        runTest {
+            lateinit var fake: FakeTransport
+            fake = FakeTransport(backgroundScope, droppingDevice(ElmScript.canCar(), setOf("0120")) { fake }, latency = 20.milliseconds)
+            fake.connect(1.seconds)
+            val session = DefaultElmSession(fake, backgroundScope, timeSource = testScheduler.timeSource)
+            var seen: io.github.ricardosrizzatti.obdtelemetria.core.model.SessionState? = null
+            val runner =
+                CommLabRunner(
+                    session,
+                    fast.copy(tests = setOf(TestId.T01, TestId.T05, TestId.T06)),
+                    BatteryInteraction.NonInteractive(),
+                    {
+                        seen = session.state.value
+                        fake.restoreLink()
+                        fake.connect(1.seconds)
+                        true
+                    },
+                    context,
+                    testScheduler.timeSource,
+                )
+            runner.run().toList()
+            assertEquals(io.github.ricardosrizzatti.obdtelemetria.core.model.SessionState.RECONNECTING, seen)
+        }
+
+    @Test
     fun `failed reconnection skips the remaining tests and still reports`() =
         runTest {
             lateinit var fakeRef: FakeTransport
@@ -234,6 +261,7 @@ class CommLabRunnerTest {
                 assertEquals(TestStatus.SKIPPED, run.status(it))
             }
             assertEquals(TestStatus.PASSED, run.status(TestId.T04))
+            assertEquals(io.github.ricardosrizzatti.obdtelemetria.core.model.SessionState.DISCONNECTED, run.session.state.value)
         }
 
     @Test

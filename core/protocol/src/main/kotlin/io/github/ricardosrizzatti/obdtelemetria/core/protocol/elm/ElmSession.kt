@@ -54,6 +54,11 @@ interface ElmSession {
         timeout: Duration = 1.seconds,
     ): ElmResponse
 
+    /** Sinaliza a tentativa de reconexão (DISCONNECTED → RECONNECTING; [active] = false volta a DISCONNECTED). */
+    fun reconnecting(active: Boolean = true) {
+        // Implementações sem máquina de estados ignoram.
+    }
+
     /** Registra um evento (`EV`) no log bruto, ex.: início e fim de teste. */
     fun event(
         name: String,

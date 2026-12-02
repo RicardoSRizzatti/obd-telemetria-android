@@ -197,9 +197,11 @@ class CommLabRunner(
             return
         }
         reconnectUsed = true
+        session.reconnecting()
         val mark = timeSource.markNow()
         val ok = runCatching { withTimeoutOrNull(config.reconnectTimeout) { reconnect() } == true }.getOrDefault(false)
         if (!ok) {
+            session.reconnecting(active = false)
             abortReason = "link perdido; a reconexão não voltou em ${config.reconnectTimeout}"
             return
         }

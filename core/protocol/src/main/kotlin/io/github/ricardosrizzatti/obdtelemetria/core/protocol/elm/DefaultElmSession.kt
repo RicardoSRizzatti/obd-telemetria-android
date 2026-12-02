@@ -91,6 +91,10 @@ class DefaultElmSession(
     /** Milissegundos desde o início da sessão (campo `t` do log bruto). */
     fun now(): Long = start.elapsedNow().inWholeMilliseconds
 
+    override fun reconnecting(active: Boolean) {
+        if (linkDown) setState(if (active) SessionState.RECONNECTING else SessionState.DISCONNECTED)
+    }
+
     override fun event(
         name: String,
         detail: String,

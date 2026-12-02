@@ -29,7 +29,7 @@ data class BatteryUiState(
     val pausedKmh: Int? = null,
     val linkLost: Boolean = false,
     val reconnectedMs: Long? = null,
-    val blockedReason: String? = null,
+    val blocked: BatteryEvent.StartBlocked? = null,
     val finished: Boolean = false,
     val partial: Boolean = false,
     val reportDir: String? = null,
@@ -118,7 +118,7 @@ class BatteryController(
         _state.update { s ->
             when (event) {
                 BatteryEvent.Started -> s
-                is BatteryEvent.StartBlocked -> s.copy(blockedReason = event.reason)
+                is BatteryEvent.StartBlocked -> s.copy(blocked = event)
                 is BatteryEvent.TestStarted -> s.copy(currentTest = event.id, pausedKmh = null)
                 is BatteryEvent.TestFinished -> s.copy(results = s.results.filterNot { it.id == event.result.id } + event.result)
                 is BatteryEvent.ThroughputMeasured -> s.copy(throughput = s.throughput + event.row)

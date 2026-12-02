@@ -40,9 +40,11 @@ data class BatteryConfig(
 sealed interface BatteryEvent {
     data object Started : BatteryEvent
 
-    /** FR-01-16: a bateria não começou (veículo em movimento ou sem confirmação). */
+    /** FR-01-16: a bateria não começou. [code] é traduzido pelo app (P10); [reason] serve à CLI e ao log. */
     data class StartBlocked(
         val reason: String,
+        val code: StartBlockCode,
+        val speedKmh: Int? = null,
     ) : BatteryEvent
 
     data class TestStarted(
@@ -76,6 +78,9 @@ sealed interface BatteryEvent {
         val vin: String?,
     ) : BatteryEvent
 }
+
+/** Por que a bateria não começou (FR-01-16). */
+enum class StartBlockCode { MOVING, NOT_CONFIRMED, LINK_UNAVAILABLE }
 
 /** Interação humana durante a bateria. */
 interface BatteryInteraction {

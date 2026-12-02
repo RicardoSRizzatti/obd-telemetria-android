@@ -32,6 +32,7 @@ import io.github.ricardosrizzatti.obdtelemetria.R
 import io.github.ricardosrizzatti.obdtelemetria.core.model.TestId
 import io.github.ricardosrizzatti.obdtelemetria.core.protocol.commlab.BatteryConfig
 import io.github.ricardosrizzatti.obdtelemetria.core.protocol.commlab.BatteryPreset
+import io.github.ricardosrizzatti.obdtelemetria.core.protocol.commlab.StartBlockCode
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection.CommLabConnection
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.ui.CommLabScaffold
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.ui.statusText
@@ -221,7 +222,15 @@ private fun BatteryConfigSection(
 @Composable
 private fun BatteryBanners(battery: BatteryUiState) {
     val error = MaterialTheme.colorScheme.error
-    battery.blockedReason?.let { Text(stringResource(R.string.battery_blocked, it), color = error) }
+    battery.blocked?.let { blocked ->
+        val reason =
+            when (blocked.code) {
+                StartBlockCode.MOVING -> stringResource(R.string.battery_block_moving, blocked.speedKmh ?: 0)
+                StartBlockCode.NOT_CONFIRMED -> stringResource(R.string.battery_block_not_confirmed)
+                StartBlockCode.LINK_UNAVAILABLE -> stringResource(R.string.battery_block_link)
+            }
+        Text(stringResource(R.string.battery_blocked, reason), color = error)
+    }
     battery.pausedKmh?.let { Text(stringResource(R.string.battery_paused, it), color = error) }
     if (battery.linkLost) Text(stringResource(R.string.battery_link_lost), color = error)
     battery.reconnectedMs?.let { Text(stringResource(R.string.battery_reconnected, it)) }

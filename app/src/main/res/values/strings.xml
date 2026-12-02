@@ -160,6 +160,9 @@
     <string name="battery_stop">Parar</string>
     <string name="battery_not_connected">Conecte a um adaptador para rodar a bateria.</string>
     <string name="battery_blocked">A bateria não começou: %1$s</string>
+    <string name="battery_block_moving">veículo em movimento (%1$d km/h); a bateria só começa com o veículo parado</string>
+    <string name="battery_block_not_confirmed">velocidade indisponível e o veículo parado não foi confirmado</string>
+    <string name="battery_block_link">link com o adaptador indisponível</string>
     <string name="battery_paused">Pausada: veículo a %1$d km/h. Retoma quando o veículo parar.</string>
     <string name="battery_link_lost">Desconectado. Tentando reconectar uma vez (até 15 s)…</string>
     <string name="battery_reconnected">Reconectado em %1$d ms; seguindo com os testes restantes.</string>

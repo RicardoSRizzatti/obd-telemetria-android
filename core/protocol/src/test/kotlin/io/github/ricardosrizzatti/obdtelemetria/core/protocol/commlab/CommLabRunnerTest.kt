@@ -139,7 +139,9 @@ class CommLabRunnerTest {
     fun `moving vehicle blocks the start (FR-01-16)`() =
         runTest {
             val run = battery(ElmScript.canCar().on("010D", "41 0D 30"))
-            assertTrue(run.events.any { it is BatteryEvent.StartBlocked })
+            val blocked = run.events.filterIsInstance<BatteryEvent.StartBlocked>().single()
+            assertEquals(StartBlockCode.MOVING, blocked.code)
+            assertEquals(48, blocked.speedKmh)
             assertTrue(run.report.tests.all { it.status == TestStatus.SKIPPED })
             assertFalse("ATZ" in run.fake.commands)
         }
@@ -149,7 +151,10 @@ class CommLabRunnerTest {
         runTest {
             val ignitionOff = { ElmScript.canCar().apply { vehicleConnected = false } }
             val blocked = battery(ignitionOff())
-            assertTrue(blocked.events.any { it is BatteryEvent.StartBlocked })
+            assertEquals(
+                StartBlockCode.NOT_CONFIRMED,
+                blocked.events.filterIsInstance<BatteryEvent.StartBlocked>().single().code,
+            )
 
             val confirmed =
                 battery(ignitionOff(), interaction = BatteryInteraction.NonInteractive(stationaryConfirmed = true))

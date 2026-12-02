@@ -40,6 +40,9 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.ricardosrizzatti.obdtelemetria.R
 import io.github.ricardosrizzatti.obdtelemetria.core.model.AdapterInfo
+import io.github.ricardosrizzatti.obdtelemetria.core.model.LinkError
+import io.github.ricardosrizzatti.obdtelemetria.core.model.LinkErrorKind
+import io.github.ricardosrizzatti.obdtelemetria.core.protocol.elm.NotElmException
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.ui.CommLabScaffold
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.ui.ScreenColumn
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.ui.linkErrorText
@@ -52,7 +55,8 @@ import javax.inject.Inject
 data class ConnectForm(
     val host: String = EMULATOR_HOST,
     val port: String = DEFAULT_PORT.toString(),
-    val initError: String? = null,
+    /** Falha da inicialização, classificada para ser mostrada pelo `strings.xml` (P10, FR-01-09). */
+    val initError: LinkError? = null,
 ) {
     val portNumber: Int? get() = port.toIntOrNull()?.takeIf { it in 1..MAX_PORT }
 
@@ -66,6 +70,13 @@ data class ConnectForm(
         private const val MAX_PORT = 65_535
     }
 }
+
+/** "Conectou, mas não respondeu como ELM327" vira NOT_ELM; o resto, falha de comunicação. */
+fun classifyInitError(error: Throwable): LinkError =
+    when (error) {
+        is NotElmException -> LinkError(LinkErrorKind.NOT_ELM, error.message.orEmpty())
+        else -> LinkError(LinkErrorKind.IO, error.message ?: error.javaClass.simpleName)
+    }
 
 @HiltViewModel
 class ConnectViewModel
@@ -94,7 +105,7 @@ class ConnectViewModel
         fun initialize() {
             viewModelScope.launch {
                 val result = connection.initialize()
-                _form.update { it.copy(initError = result.exceptionOrNull()?.message) }
+                _form.update { it.copy(initError = result.exceptionOrNull()?.let(::classifyInitError)) }
             }
         }
 
@@ -174,7 +185,7 @@ fun ConnectScreen(
                 }
                 LocalNetworkNotice(denied = localNetworkDenied, context = context)
                 state.lastError?.let { Text(linkErrorText(it), color = MaterialTheme.colorScheme.error) }
-                form.initError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                form.initError?.let { Text(linkErrorText(it), color = MaterialTheme.colorScheme.error) }
                 state.adapter?.let { AdapterInfoText(it) }
             }
         }

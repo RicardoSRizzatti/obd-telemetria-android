@@ -88,9 +88,9 @@ class CommLabRunner(
             send(BatteryEvent.Started)
             val blocked = checkStationary()
             if (blocked != null) {
-                session.event("BATTERY_BLOCKED", blocked)
-                send(BatteryEvent.StartBlocked(blocked))
-                abortReason = blocked
+                session.event("BATTERY_BLOCKED", blocked.reason)
+                send(blocked)
+                abortReason = blocked.reason
                 send(BatteryEvent.Finished(buildReport(), vin))
                 return@channelFlow
             }
@@ -152,15 +152,21 @@ class CommLabRunner(
 
     // ---- FR-01-16, P6 -------------------------------------------------------------------------
 
-    private suspend fun checkStationary(): String? {
+    private suspend fun checkStationary(): BatteryEvent.StartBlocked? {
         val response = session.execute("010D", config.protocolSearchTimeout)
-        if (response.status == ElmStatus.LINK_LOST) return "link com o adaptador indisponível"
+        if (response.status == ElmStatus.LINK_LOST) {
+            return BatteryEvent.StartBlocked("link com o adaptador indisponível", StartBlockCode.LINK_UNAVAILABLE)
+        }
         val kmh = SpeedWatcher.parseSpeed(response)
         if (kmh != null) {
             reportSpeed(kmh)
-            return if (kmh > 0) "veículo em movimento ($kmh km/h): $MOVING_SUFFIX" else null
+            return if (kmh > 0) {
+                BatteryEvent.StartBlocked("veículo em movimento ($kmh km/h): $MOVING_SUFFIX", StartBlockCode.MOVING, kmh)
+            } else {
+                null
+            }
         }
-        return if (interaction.confirmStationary()) null else NOT_CONFIRMED
+        return if (interaction.confirmStationary()) null else BatteryEvent.StartBlocked(NOT_CONFIRMED, StartBlockCode.NOT_CONFIRMED)
     }
 
     private suspend fun refreshSpeed() {

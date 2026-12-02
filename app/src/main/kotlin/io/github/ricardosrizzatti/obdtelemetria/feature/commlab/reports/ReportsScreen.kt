@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
@@ -41,6 +42,7 @@ import io.github.ricardosrizzatti.obdtelemetria.R
 import io.github.ricardosrizzatti.obdtelemetria.core.transport.ReplayTransport
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection.CommLabConnection
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection.ConnectionTarget
+import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.connection.ReplaySpeed
 import io.github.ricardosrizzatti.obdtelemetria.feature.commlab.ui.CommLabScaffold
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -54,6 +56,7 @@ data class ReportsUi(
     val markdown: String? = null,
     val maskVin: Boolean = true,
     val error: Boolean = false,
+    val replaySpeed: ReplaySpeed = ReplaySpeed.ORIGINAL,
 )
 
 @HiltViewModel
@@ -82,6 +85,8 @@ class ReportsViewModel
 
         fun setMask(value: Boolean) = _ui.update { it.copy(maskVin = value) }
 
+        fun setReplaySpeed(value: ReplaySpeed) = _ui.update { it.copy(replaySpeed = value) }
+
         /** FR-01-19: compartilhar log e relatório, VIN mascarado por padrão. */
         fun export() {
             val record = _ui.value.selected ?: return
@@ -99,7 +104,7 @@ class ReportsViewModel
         ) {
             val record = _ui.value.selected ?: return
             viewModelScope.launch {
-                if (connection.connect(ConnectionTarget.Replay(record.rawLog, mode)).isSuccess) onConnected()
+                if (connection.connect(ConnectionTarget.Replay(record.rawLog, mode, _ui.value.replaySpeed)).isSuccess) onConnected()
             }
         }
 
@@ -190,6 +195,21 @@ fun ReportDetailScreen(
                 ) {
                     Switch(checked = ui.maskVin, onCheckedChange = viewModel::setMask)
                     Text(stringResource(R.string.report_mask_vin))
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ReplaySpeed.entries.forEach { speed ->
+                        FilterChip(
+                            selected = ui.replaySpeed == speed,
+                            onClick = { viewModel.setReplaySpeed(speed) },
+                            label = {
+                                Text(
+                                    stringResource(
+                                        if (speed == ReplaySpeed.ORIGINAL) R.string.replay_speed_original else R.string.replay_speed_fast,
+                                    ),
+                                )
+                            },
+                        )
+                    }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(onClick = viewModel::export, enabled = ui.selected != null) { Text(stringResource(R.string.report_export)) }

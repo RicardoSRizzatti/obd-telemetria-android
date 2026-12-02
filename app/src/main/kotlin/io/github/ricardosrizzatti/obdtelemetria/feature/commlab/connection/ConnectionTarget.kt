@@ -50,11 +50,20 @@ sealed interface ConnectionTarget {
     data class Replay(
         val file: File,
         val mode: ReplayTransport.Mode,
+        val speed: ReplaySpeed = ReplaySpeed.ORIGINAL,
     ) : ConnectionTarget {
         override val kind = TransportKind.REPLAY
         override val label get() = "Replay ${mode.name.lowercase()} ${file.parentFile?.name ?: file.name}"
         override val address get() = file.name
     }
+}
+
+/** Velocidade do replay (FR-01-21): latência original ou acelerada; [latencyFactor] multiplica a gravada. */
+enum class ReplaySpeed(
+    val latencyFactor: Double,
+) {
+    ORIGINAL(1.0),
+    FAST_10X(0.1),
 }
 
 /** Ambiente do app (injetável para testes): pastas, versão e celular (relatório E.2). */
@@ -100,7 +109,7 @@ class AndroidTransportFactory(
 
             is ConnectionTarget.Replay -> {
                 val entries = target.file.useLines { RawLogJsonl.decodeAll(it).entries }
-                ReplayTransport(entries, scope, target.mode)
+                ReplayTransport(entries, scope, target.mode, target.speed.latencyFactor)
             }
         }
 }

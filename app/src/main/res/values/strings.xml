@@ -205,6 +205,8 @@
     <string name="report_share_title">Exportar log e relatório</string>
     <string name="report_replay_dictionary">Replay (dicionário)</string>
     <string name="report_replay_strict">Replay (estrito)</string>
+    <string name="replay_speed_original">Latência original</string>
+    <string name="replay_speed_fast">Acelerado 10×</string>
     <string name="report_delete">Apagar</string>
     <string name="report_import_failed">Não foi possível abrir o arquivo.</string>
 </resources>

@@ -65,7 +65,8 @@ class CommLabUiTest {
         compose.onNodeWithText(text(R.string.terminal_send)).performClick()
         compose.waitUntil(timeoutMillis = 5_000) { viewModel.ui.value.blocked != null }
 
-        compose.onNodeWithText("04 ", substring = true).assertIsDisplayed()
+        val blockedPrefix = context.getString(R.string.terminal_blocked, "04", "").trimEnd()
+        compose.onNodeWithText(blockedPrefix, substring = true).assertIsDisplayed()
         assertFalse(fake.commands.contains("04"))
         runBlocking { connection.disconnect() }
     }
